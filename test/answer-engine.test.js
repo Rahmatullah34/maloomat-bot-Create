@@ -375,8 +375,8 @@ test('keeps the original question and up to five successive WhatsApp reply turns
   }
   assert.equal(context.deliveries.length, 6);
   assert.equal(context.deliveries[5].options.quoted.key.id, 'reply-5');
-  assert.equal(searchQueries.length, 6);
-  assert.doesNotMatch(searchQueries[5], /د همدې کارن د وروستي بحث مخینه|د کارن پوښتنه\/تعقیب/);
+  assert.equal(searchQueries.length, 5);
+  assert.doesNotMatch(searchQueries[4], /د همدې کارن د وروستي بحث مخینه|د کارن پوښتنه\/تعقیب/);
 });
 
 
