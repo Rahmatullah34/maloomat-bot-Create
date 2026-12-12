@@ -90,20 +90,30 @@
 
 د شکل نمونه یې په `private-runtime-config.example.json` کې ده. حقیقي ارزښتونه یوازې د SillyDev په محلي فایل کې ولیکئ؛ **نمونه فایل مه بدلوئ او حقیقي شمېره یا LID هېڅکله GitHub ته مه پورته کوئ.** د `.gitignore` له مخې اصلي `private-runtime-config.json` د Git له ثبت څخه خارج دی.
 
-د اصلي فایل منځپانګه باید د څلورو تنظیماتو له نومونو سره JSON وي؛ د هر ارزښت پر ځای خپل مناسب مقدار ولیکئ:
+د اصلي فایل منځپانګه د لاندې نمونې په بڼه جوړه کړئ. د `OPENROUTER_API_KEY` پر ځای خپله API کیلي ولیکئ؛ تشه شمېره د خپل هېواد له کوډ سره په دواړو مالک-شمېرو کې برابره کړئ. که شخصي Q&A نه غواړئ، دوه د مالک شمېرې تشې پرېږدئ؛ د ګروپ پوښتنې او AI بیا هم کار کوي.
 
 ```json
 {
-  "PRIVATE_QA_ALLOWED_NUMBERS": "",
+  "ENABLE_GROUP_QA": "true",
+  "ENABLE_PRIVATE_QA": "true",
+  "ENABLE_INTERNET_SEARCH": "true",
+  "ENABLE_AI_SUMMARIZATION": "true",
+  "ENABLE_LINK_MODERATION": "true",
+  "OPENROUTER_API_KEY": "PASTE_YOUR_OPENROUTER_API_KEY_HERE",
+  "OPENROUTER_MODEL": "openai/gpt-6-luna",
+  "OPENROUTER_REASONING_EFFORT": "medium",
+  "AI_MAX_OUTPUT_TOKENS": "2000",
+  "AI_PROVIDER": "openrouter",
   "FULL_MODERATION_EXEMPT_PHONE_NUMBER": "",
-  "ALLOWED_LINK_SENDERS": "",
+  "PRIVATE_QA_ALLOWED_NUMBERS": "",
   "PRIVATE_QA_ALLOWED_LIDS": "",
+  "ALLOWED_LINK_SENDERS": "",
   "PRIVATE_QA_OWNER_CLAIM_CODE": "",
   "PRIVATE_QA_OWNER_CLAIMED": "false"
 }
 ```
 
-شمېرې د هېواد له کوډ سره ولیکئ؛ څو شمېرې په کامه جلا کړئ. که LID ته اړتیا نه وي، تش یې پرېږدئ. که د Startup متغیر او د فایل ارزښت دواړه موجود وي، غیرتش Startup ارزښت لومړیتوب لري. د فایل له جوړولو یا بدلولو وروسته سرور Restart کړئ.
+د `PASTE_YOUR_OPENROUTER_API_KEY_HERE` پر ځای خپله کیلي ولیکئ؛ کیلي هېڅکله عام GitHub ته مه پورته کوئ او په WhatsApp کې یې مه شریکوئ. د شخصي Q&A لپاره `FULL_MODERATION_EXEMPT_PHONE_NUMBER` او `PRIVATE_QA_ALLOWED_NUMBERS` دواړه باید د مالک هماغه یوه شمېره د هېواد له کوډ سره ولري؛ د نورو خلکو شمېرې مه ورزیاتوئ. که یوازې د ګروپ Q&A غواړئ، د شخصي Q&A دوه ارزښتونه تش پرېږدئ یا `ENABLE_PRIVATE_QA` په `false` کړئ. که د Startup متغیر او د فایل ارزښت دواړه موجود وي، غیرتش Startup ارزښت لومړیتوب لري. د فایل له جوړولو یا بدلولو وروسته سرور Restart کړئ.
 
 ## د اتومات معلوماتي خپرولو سیستم
 

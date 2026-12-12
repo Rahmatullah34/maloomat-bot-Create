@@ -29,6 +29,14 @@ test('reads only supported private settings from the server-side JSON file', () 
     CLOUDFLARE_ACCOUNT_ID: 'test-account-id',
     CLOUDFLARE_API_TOKEN: 'test-cloudflare-token',
     OPENROUTER_API_KEY: 'test-openrouter-token',
+    OPENROUTER_MODEL: 'openai/gpt-6-luna',
+    OPENROUTER_REASONING_EFFORT: 'medium',
+    AI_MAX_OUTPUT_TOKENS: '2400',
+    ENABLE_GROUP_QA: 'true',
+    ENABLE_PRIVATE_QA: 'true',
+    ENABLE_INTERNET_SEARCH: 'true',
+    ENABLE_AI_SUMMARIZATION: 'true',
+    ENABLE_LINK_MODERATION: 'true',
     ELEVENLABS_API_KEY: 'test-elevenlabs-token',
     ELEVENLABS_VOICE_ID: 'test-pashto-male-voice',
     ELEVENLABS_TTS_ENABLED: 'true',
@@ -50,6 +58,14 @@ test('reads only supported private settings from the server-side JSON file', () 
       CLOUDFLARE_ACCOUNT_ID: 'test-account-id',
       CLOUDFLARE_API_TOKEN: 'test-cloudflare-token',
       OPENROUTER_API_KEY: 'test-openrouter-token',
+      OPENROUTER_MODEL: 'openai/gpt-6-luna',
+      OPENROUTER_REASONING_EFFORT: 'medium',
+      AI_MAX_OUTPUT_TOKENS: '2400',
+      ENABLE_GROUP_QA: 'true',
+      ENABLE_PRIVATE_QA: 'true',
+      ENABLE_INTERNET_SEARCH: 'true',
+      ENABLE_AI_SUMMARIZATION: 'true',
+      ENABLE_LINK_MODERATION: 'true',
       ELEVENLABS_API_KEY: 'test-elevenlabs-token',
       ELEVENLABS_VOICE_ID: 'test-pashto-male-voice',
       ELEVENLABS_TTS_ENABLED: 'true',
@@ -59,6 +75,35 @@ test('reads only supported private settings from the server-side JSON file', () 
       AI_PROVIDER: 'cloudflare',
       CLOUDFLARE_AI_TEXT_MODEL: '@cf/zai-org/glm-4.7-flash',
     });
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('loads Q&A and OpenRouter configuration from private file settings', () => {
+  const dir = makeConfigDirectory(JSON.stringify({
+    ENABLE_GROUP_QA: 'true',
+    ENABLE_PRIVATE_QA: 'true',
+    ENABLE_INTERNET_SEARCH: 'true',
+    ENABLE_AI_SUMMARIZATION: 'true',
+    ENABLE_LINK_MODERATION: 'true',
+    OPENROUTER_MODEL: 'openai/gpt-6-luna',
+    OPENROUTER_REASONING_EFFORT: 'high',
+    AI_MAX_OUTPUT_TOKENS: '2600',
+    OPENROUTER_API_KEY: 'private-ai-key',
+  }));
+
+  try {
+    const loaded = loadRuntimeEnvironment({}, dir);
+    assert.equal(loaded.ENABLE_GROUP_QA, 'true');
+    assert.equal(loaded.ENABLE_PRIVATE_QA, 'true');
+    assert.equal(loaded.ENABLE_INTERNET_SEARCH, 'true');
+    assert.equal(loaded.ENABLE_AI_SUMMARIZATION, 'true');
+    assert.equal(loaded.ENABLE_LINK_MODERATION, 'true');
+    assert.equal(loaded.OPENROUTER_MODEL, 'openai/gpt-6-luna');
+    assert.equal(loaded.OPENROUTER_REASONING_EFFORT, 'high');
+    assert.equal(loaded.AI_MAX_OUTPUT_TOKENS, '2600');
+    assert.equal(loaded.OPENROUTER_API_KEY, 'private-ai-key');
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
