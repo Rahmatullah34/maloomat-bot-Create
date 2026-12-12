@@ -477,7 +477,7 @@ async function deleteGroupMessage(
       participantName ||
       'unknown';
 
-    // شریک throttle: که دې غړي ته په وروستيو ۳۰ ثانیو کې اخطار استول شوی وي،
+    // شریک throttle: که دې غړي ته په تېرو پنځو دقیقو کې اخطار استول شوی وي،
     // نوی اخطار نه استوي — دې سره د بوټ اخطارونه پخپله سپم نه کیږي.
     if (!shouldSendWarningNow(jid, offenderJid)) {
       return;
@@ -1045,12 +1045,19 @@ async function startBot() {
             msg.key?.participantPn,
           ].filter(Boolean);
           let historySenderIsExempt = isFullModerationExemptSender(historySenderIdentifiers);
-          if (!historySenderIsExempt && historySenderIdentifiers.some((id) => /@lid$/i.test(String(id)))) {
-            const historySenderResolution = await resolveGroupSender(socket, groupJid, historySenderIdentifiers);
-            historySenderIsExempt = isFullModerationExemptSender([
-              ...historySenderIdentifiers,
-              historySenderResolution.phoneNumber,
-            ]);
+          let historySenderResolution = { isAdmin: false, phoneNumber: null };
+          if (!historySenderIsExempt && historySenderIdentifiers.length) {
+            // د PN او LID دواړه ډولونه د ګروپ د تایید شوي مدیر د پېژندلو لپاره وکاروه.
+            historySenderResolution = await resolveGroupSender(
+              socket,
+              groupJid,
+              historySenderIdentifiers
+            );
+            historySenderIsExempt = Boolean(historySenderResolution?.isAdmin) ||
+              isFullModerationExemptSender([
+                ...historySenderIdentifiers,
+                historySenderResolution?.phoneNumber,
+              ]);
           }
           if (historySenderIsExempt) continue;
 
@@ -1075,7 +1082,7 @@ async function startBot() {
               socket,
               groupJid,
               text,
-              [historyParticipantJid, msg.key?.participantAlt]
+              [...historySenderIdentifiers, historySenderResolution.phoneNumber]
             );
 
           // د لینک کنټرول چې بند وي، یوازې د URL لرونکي پخواني پیغامونه مه حذفوه.

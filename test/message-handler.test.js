@@ -67,11 +67,18 @@ function createHarness(overrides = {}) {
 }
 
 function message(remoteJid, text = 'د زړه دنده څه ده؟', extra = {}) {
+  const { key: extraKey, ...otherExtra } = extra;
   return {
-    key: { remoteJid, id: 'test-message', participant: '15551230000@s.whatsapp.net', fromMe: false, ...extra.key },
+    key: {
+      remoteJid,
+      id: 'test-message',
+      participant: '15551230000@s.whatsapp.net',
+      fromMe: false,
+      ...(extraKey || {}),
+    },
     message: { conversation: text },
     pushName: 'ازموینه',
-    ...extra,
+    ...otherExtra,
   };
 }
 
@@ -561,6 +568,127 @@ test('does not apply burst or repeated-spam deletion to verified group admins', 
   assert.equal(h.state.burstCalls, 0);
   assert.equal(repeatedCalls, 0);
   assert.equal(h.state.deletions.length, 0);
+});
+
+test('verified group admins bypass every automatic delete, warning, mute and filter', async () => {
+  let repeatedCalls = 0;
+  let linkChecks = 0;
+  let muteChecks = 0;
+  const badWordInputs = [];
+  const h = createHarness({
+    extractText: () => 'fuck https://spam.example repeated message content',
+    resolveGroupSender: async () => ({
+      isAdmin: true,
+      participantKey: 'admin-member@s.whatsapp.net',
+      phoneNumber: '15551230000',
+    }),
+    isWhatsAppStatusShare: () => true,
+    isForwardedChannelMessage: () => true,
+    WARNING_MUTE_ENABLED: true,
+    getTemporaryMuteStatus: () => {
+      muteChecks += 1;
+      return { remainingMs: 60_000 };
+    },
+    containsBadWord: text => {
+      badWordInputs.push(text);
+      return true;
+    },
+    ENABLE_LINK_MODERATION: true,
+    isLinkPermittedForSender: async () => {
+      linkChecks += 1;
+      return false;
+    },
+    recordRepeatedMessage: () => {
+      repeatedCalls += 1;
+      return { shouldDelete: true, shouldWarn: true };
+    },
+  });
+
+  await h.handler({
+    type: 'notify',
+    messages: [message('12345@g.us', 'fuck https://spam.example repeated message content')],
+  });
+
+  assert.equal(h.state.deletions.length, 0);
+  assert.equal(h.state.sends.length, 0);
+  assert.equal(h.state.burstCalls, 0);
+  assert.equal(badWordInputs.length, 0);
+  assert.equal(linkChecks, 0);
+  assert.equal(repeatedCalls, 0);
+  assert.equal(muteChecks, 0);
+});
+
+test('passes every available PN/LID identity to link permission checks', async () => {
+  const identifiers = [
+    '123456789@lid',
+    '93712345678@s.whatsapp.net',
+    '07012345678@s.whatsapp.net',
+    'remote-alt@lid',
+  ];
+  let checkedSenderIds = [];
+  const h = createHarness({
+    extractText: () => 'https://trusted.example/notice',
+    resolveGroupSender: async () => ({
+      isAdmin: false,
+      participantKey: 'phone:07012345678',
+      phoneNumber: '07012345678',
+    }),
+    ENABLE_LINK_MODERATION: true,
+    isLinkPermittedForSender: async (_socket, _group, _text, senderIds) => {
+      checkedSenderIds = senderIds;
+      return true;
+    },
+  });
+  const incoming = message('12345@g.us', 'https://trusted.example/notice', {
+    key: {
+      id: 'all-sender-identifiers',
+      participant: identifiers[0],
+      participantAlt: identifiers[1],
+      participantPn: identifiers[2],
+      remoteJidAlt: identifiers[3],
+    },
+  });
+
+  await h.handler({ type: 'notify', messages: [incoming] });
+
+  for (const identifier of identifiers) {
+    assert.ok(checkedSenderIds.includes(identifier), 'missing sender identity: ' + identifier);
+  }
+  assert.ok(checkedSenderIds.includes('07012345678'));
+  assert.equal(h.state.deletions.length, 0);
+});
+
+test('allows the first three messages in 30 seconds and flags the fourth', async () => {
+  let count = 0;
+  const h = createHarness({
+    extractText: () => 'a normal message with enough text for moderation',
+    recordGroupMessage: () => {
+      count += 1;
+      return {
+        count,
+        shouldWarn: count === 4,
+        markWarned() {},
+      };
+    },
+  });
+
+  for (let index = 1; index <= 3; index += 1) {
+    await h.handler({
+      type: 'notify',
+      messages: [message('12345@g.us', 'a normal message with enough text for moderation', {
+        key: { id: 'burst-allowed-' + index },
+      })],
+    });
+    assert.equal(h.state.deletions.length, 0, 'first three messages must be allowed');
+  }
+
+  await h.handler({
+    type: 'notify',
+    messages: [message('12345@g.us', 'a normal message with enough text for moderation', {
+      key: { id: 'burst-fourth' },
+    })],
+  });
+  assert.equal(h.state.deletions.length, 1, 'the fourth message should be flagged');
 });
 
 test('replies to an authorized private greeting without a question mark', async () => {
