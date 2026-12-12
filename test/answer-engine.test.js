@@ -259,7 +259,7 @@ test('keeps verified Quran and scientific evidence separate for mixed questions'
         },
       ];
     },
-    filterTrustedReligiousSources: results => results.filter(item => /quran\\.com/i.test(item.url)),
+    filterTrustedReligiousSources: results => results.filter(item => /quran\.com/i.test(item.url)),
     summarizeSourcesInPashto: async (_question, sources) => {
       summarizedSources = sources;
       return 'قرآني متن او علمي معلومات جلا ارزول شوي دي. https://example.org/should-not-appear';
