@@ -31,6 +31,16 @@ test('bounds integer configuration instead of accepting invalid or unsafe values
   assert.equal(parseBoundedInteger('not-a-number', 120, 1, 1440), 120);
 });
 
+test('enables the full question-answering stack and medium model reasoning by default', () => {
+  const config = loadRuntimeConfig({});
+  assert.equal(config.features.groupQA, true);
+  assert.equal(config.features.privateQA, true);
+  assert.equal(config.features.internetSearch, true);
+  assert.equal(config.features.aiSummarization, true);
+  assert.equal(config.features.linkModeration, true);
+  assert.equal(config.ai.reasoningEffort, 'medium');
+});
+
 test('loads feature flags, bounded limits, and private allowlists from environment values', () => {
   const config = loadRuntimeConfig({
     ENABLE_GROUP_QA: 'false',
@@ -40,6 +50,7 @@ test('loads feature flags, bounded limits, and private allowlists from environme
     ENABLE_LINK_MODERATION: 'yes',
     WARNING_MUTE_DURATION_MINUTES: '1800',
     AI_MAX_OUTPUT_TOKENS: '2600',
+    OPENROUTER_REASONING_EFFORT: 'high',
     OPENROUTER_VISION_MODEL: 'google/gemma-4-26b-a4b-it:free',
     SERVER_PORT: '8088',
     PRIVATE_QA_ALLOWED_NUMBERS: '+1 (202) 555-0100, 0044123456789, bad',
@@ -56,6 +67,7 @@ test('loads feature flags, bounded limits, and private allowlists from environme
   assert.equal(config.features.linkModeration, true);
   assert.equal(config.warningMute.durationMinutes, 1440);
   assert.equal(config.ai.maxOutputTokens, 2600);
+  assert.equal(config.ai.reasoningEffort, 'high');
   assert.equal(config.ai.visionModel, 'google/gemma-4-26b-a4b-it:free');
   assert.equal(config.serverPort, 8088);
   assert.deepEqual([...config.security.privateQaAllowedNumbers], ['12025550100', '0044123456789']);
