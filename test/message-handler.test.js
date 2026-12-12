@@ -67,11 +67,18 @@ function createHarness(overrides = {}) {
 }
 
 function message(remoteJid, text = 'د زړه دنده څه ده؟', extra = {}) {
+  const { key: extraKey, ...otherExtra } = extra;
   return {
-    key: { remoteJid, id: 'test-message', participant: '15551230000@s.whatsapp.net', fromMe: false, ...extra.key },
+    key: {
+      remoteJid,
+      id: 'test-message',
+      participant: '15551230000@s.whatsapp.net',
+      fromMe: false,
+      ...(extraKey || {}),
+    },
     message: { conversation: text },
     pushName: 'ازموینه',
-    ...extra,
+    ...otherExtra,
   };
 }
 
