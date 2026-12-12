@@ -11,6 +11,7 @@ const {
   parseDuckDuckGoResults,
 } = require('../lib/web-search');
 const { filterTrustedReligiousSources } = require('../lib/religious-source-policy');
+const { filterAuthoritativeFactualSources } = require('../lib/factual-source-policy');
 
 test('provides a specific Hanafi scholarly fallback for prayer faraidh', () => {
   const sources = getCuratedFallbackSources('د حنفي فقهې له مخې د لمانځه فرضونه کوم دي؟');
@@ -211,4 +212,20 @@ test('provides a book-specific fallback for Tafsir Yaseer authorship questions',
   assert.match(results[0].snippet, /لیکوال.*مولوي مراد علي/);
   assert.match(results[0].url, /pashtonlegacylibrarykandahar\.com/);
   assert.deepEqual(getCuratedFallbackSources('د زړه دنده څه ده؟'), []);
+});
+
+
+test('provides both Quran and authoritative science references for mixed Earth-shape questions', () => {
+  const question = 'ایا ځمکه هواره ده که کروي قرآن کریم کې څو ځایه ذکر شوې ده؟';
+  const sources = getCuratedFallbackSources(question);
+  const religiousSources = filterTrustedReligiousSources(sources, question);
+  const scientificSources = filterAuthoritativeFactualSources(sources, question, 'science');
+
+  assert.equal(sources.length, 3);
+  assert.equal(religiousSources.length, 2);
+  assert.equal(scientificSources.length, 1);
+  assert.ok(religiousSources.every(item => /quran\.com/.test(item.url)));
+  assert.match(religiousSources[0].snippet, /وَالْأَرْضَ مَدَدْنَاهَا/);
+  assert.match(religiousSources[1].snippet, /وَإِلَى الْأَرْضِ كَيْفَ سُطِحَتْ/);
+  assert.match(scientificSources[0].url, /noaa\.gov/);
 });

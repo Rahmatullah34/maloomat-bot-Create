@@ -237,6 +237,53 @@ test('removes raw URLs from stored local knowledge while retaining readable sour
   assert.doesNotMatch(context.messages[0], /https?:\/\//i);
 });
 
+
+test('summarizes a mixed religion-science question when trusted evidence from both lanes is present', async () => {
+  const sourceKinds = [];
+  const sources = [
+    {
+      title: 'Al-Hijr 15:19 — Quran.com',
+      url: 'https://quran.com/15/19',
+      snippet: 'The Quran verse says: And the earth — We spread it out, and cast therein firmly set mountains.',
+    },
+    {
+      title: 'Is the Earth round? — NOAA National Ocean Service',
+      url: 'https://oceanservice.noaa.gov/facts/earth-round.html',
+      snippet: 'Earth is an irregularly shaped ellipsoid, bulging at the equator; mountains and ocean trenches also affect its shape.',
+    },
+  ];
+  const context = makeDependencies({
+    buildAnswerPlan: () => ({ category: 'science', detailed: true, mixedReligionScience: true }),
+    requiresFactualSourceEvidence: () => true,
+    searchInternet: async () => {
+      context.state.searches += 1;
+      return sources;
+    },
+    filterTrustedReligiousSources: results => results.filter(item => /quran\.com/.test(item.url)),
+    summarizeSourcesInPashto: async (_question, results) => {
+      context.state.summaries += 1;
+      sourceKinds.push(...results.map(item => item.evidenceType));
+      return 'د قرآن د آیتونو تعبیر باید له علمي اندازه‌ګیرۍ جلا وکتل شي؛ د NOAA له مخې ځمکه نامنظمه بیضوي بڼه لري.';
+    },
+  });
+  const answer = createAnswerEngine(context.dependencies);
+  const handled = await answer(
+    {},
+    'group@g.us',
+    'sender@s.whatsapp.net',
+    'ایا ځمکه هواره ده که کروي او قرآن کریم په دې اړه څه وايي؟',
+    'member',
+  );
+
+  assert.equal(handled, true);
+  assert.equal(context.state.searches, 1);
+  assert.equal(context.state.summaries, 1);
+  assert.ok(sourceKinds.includes('دیني او تفسیري سرچینه'));
+  assert.ok(sourceKinds.includes('علمي او تجربوي سرچینه'));
+  assert.match(context.messages[0], /د قرآن د آیتونو تعبیر/);
+  assert.doesNotMatch(context.messages[0], /https?:\/\//i);
+});
+
 test('does not present one-sided evidence as a complete answer to a mixed religion-science question', async () => {
   const context = makeDependencies({
     buildAnswerPlan: () => ({ category: 'science', detailed: true, mixedReligionScience: true }),

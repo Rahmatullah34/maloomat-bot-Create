@@ -2,7 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { canonicalResultUrl, canUseUnverifiedGeneralKnowledgeFallback, getAfghanistanDateContext, isCompleteAIAnswer, formatVerifiedSourceLinks, formatInternetResults } = require('../lib/research-engine');
+const { canonicalResultUrl, canUseUnverifiedGeneralKnowledgeFallback, getAfghanistanDateContext, isCompleteAIAnswer, formatVerifiedSourceLinks, formatInternetResults, rankMixedEvidenceSources } = require('../lib/research-engine');
 
 test('rejects empty, cut-off, or unbalanced-Markdown AI answers', () => {
   assert.equal(isCompleteAIAnswer(''), false);
@@ -77,4 +77,39 @@ test('uses the real Asia/Kabul date and Afghan Solar Hijri calendar instead of a
   const oldExample = getAfghanistanDateContext(new Date('2025-11-18T06:30:00.000Z'));
   assert.equal(oldExample.gregorianDate, '2025-11-18');
   assert.equal(oldExample.solarHijriDate, '۱۴۰۴ عقرب ۲۷');
+});
+
+
+test('ranks mixed Quran and science evidence in separate lanes without dropping either one', () => {
+  const question = 'ایا ځمکه هواره ده که کروي او قرآن کریم په دې اړه څه وايي؟';
+  const searchQueries = [
+    'Quran earth spread out made flat verses classical tafsir Ibn Kathir Al-Tabari Al-Qurtubi',
+    'Earth shape oblate spheroid scientific geodesy NASA Earth radius evidence',
+  ];
+  const sources = [
+    {
+      title: 'Al-Hijr 15:19 — Quran.com',
+      url: 'https://quran.com/15/19',
+      snippet: 'The Quran verse says: And the earth — We spread it out, and cast therein firmly set mountains.',
+      provider: 'Quran.com',
+    },
+    {
+      title: 'Al-Ghashiyah 88:20 — Quran.com',
+      url: 'https://quran.com/88/20',
+      snippet: 'The verse asks the reader to look at the earth and how it is spread out.',
+      provider: 'Quran.com',
+    },
+    {
+      title: 'Is the Earth round? — NOAA National Ocean Service',
+      url: 'https://oceanservice.noaa.gov/facts/earth-round.html',
+      snippet: 'Earth is an irregularly shaped ellipsoid, bulging at the equator; mountains and ocean trenches also affect its shape.',
+      provider: 'NOAA',
+    },
+  ];
+
+  const ranked = rankMixedEvidenceSources(question, sources, searchQueries);
+  assert.equal(ranked.religiousEvidenceResults.length, 2);
+  assert.equal(ranked.scientificEvidenceResults.length, 1);
+  assert.equal(ranked.results.filter(item => item.evidenceType === 'دیني او تفسیري سرچینه').length, 2);
+  assert.equal(ranked.results.filter(item => item.evidenceType === 'علمي او تجربوي سرچینه').length, 1);
 });
