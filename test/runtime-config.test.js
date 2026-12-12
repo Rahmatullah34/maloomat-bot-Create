@@ -12,7 +12,6 @@ const {
   normalizePhoneNumber,
   normalizeLid,
   readOpenRouterApiKey,
-  readCloudflareApiToken,
   readWhatsAppPhone,
 } = require('../lib/runtime-config');
 
@@ -77,15 +76,10 @@ test('loads feature flags, bounded limits, and private allowlists from environme
   assert.equal(config.security.groupRejoinApproverPhone, '0707285093');
 });
 
-test('loads the free creative model and optional Cloudflare image settings', () => {
-  const config = loadRuntimeConfig({
-    OPENROUTER_CREATIVE_MODEL: 'openrouter/free',
-    CLOUDFLARE_ACCOUNT_ID: 'example-account',
-    CLOUDFLARE_IMAGE_MODEL: '@cf/black-forest-labs/flux-1-schnell',
-  });
+test('loads the OpenRouter creative model without any image-provider configuration', () => {
+  const config = loadRuntimeConfig({ OPENROUTER_CREATIVE_MODEL: 'openrouter/free' });
   assert.equal(config.ai.creativeModel, 'openrouter/free');
-  assert.equal(config.image.cloudflareAccountId, 'example-account');
-  assert.equal(config.image.cloudflareModel, '@cf/black-forest-labs/flux-1-schnell');
+  assert.equal(config.image, undefined);
 });
 
 test('uses the environment API key first and can read a locally ignored key file', () => {
@@ -116,13 +110,8 @@ test('loads OpenRouter API credentials from private-runtime-config.json and lets
   }
 });
 
-test('selects Cloudflare Workers AI for staged tests and defaults safely to OpenRouter', () => {
-  const cloudflare = loadRuntimeConfig({
-    AI_PROVIDER: 'cloudflare',
-    CLOUDFLARE_AI_TEXT_MODEL: '@cf/zai-org/glm-4.7-flash',
-  });
-  assert.equal(cloudflare.ai.provider, 'cloudflare');
-  assert.equal(cloudflare.ai.cloudflareTextModel, '@cf/zai-org/glm-4.7-flash');
+test('always selects OpenRouter and ignores legacy Cloudflare provider selection', () => {
+  assert.equal(loadRuntimeConfig({ AI_PROVIDER: 'cloudflare' }).ai.provider, 'openrouter');
   assert.equal(loadRuntimeConfig({}).ai.provider, 'openrouter');
   assert.equal(loadRuntimeConfig({ AI_PROVIDER: 'unknown' }).ai.provider, 'openrouter');
 });
@@ -168,7 +157,3 @@ test('loads private security settings from the server-side JSON fallback', () =>
 });
 
 
-test('reads the Cloudflare API token from the process environment without persisting it in config', () => {
-  assert.equal(readCloudflareApiToken({ CLOUDFLARE_API_TOKEN: ' cloudflare-secret ' }), 'cloudflare-secret');
-  assert.equal(readCloudflareApiToken({}), '');
-});
