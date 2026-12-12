@@ -446,14 +446,14 @@ test('تایید شوی اډمین د چټک او تکراري سپم له اخ�
   assert.match(handlerSrc, /if\s*\(!isSenderGroupAdmin && !isFullModerationExempt\)\s*\{\s*const repeated = recordRepeatedMessage/,
     'د تکراري سپم حذف باید یوازې پر عادي غړو تطبیق شي');
 });
-test('د پوښتنو ځوابونه، ویب لټون او AI لنډیز د ډیفالټ له مخې بند دي', () => {
+test('د پوښتنو ځوابونه، ویب لټون او AI د ډیفالټ له مخې فعال دي؛ شخصي چټ د مالک قفل ساتي', () => {
   const { loadRuntimeConfig } = require('../lib/runtime-config');
   const { buildHealthPayload } = require('../lib/health');
   const config = loadRuntimeConfig({});
-  assert.equal(config.features.groupQA, false);
-  assert.equal(config.features.privateQA, false);
-  assert.equal(config.features.internetSearch, false);
-  assert.equal(config.features.aiSummarization, false);
+  assert.equal(config.features.groupQA, true);
+  assert.equal(config.features.privateQA, true);
+  assert.equal(config.features.internetSearch, true);
+  assert.equal(config.features.aiSummarization, true);
   assert.equal(config.features.linkModeration, true);
 
   const health = buildHealthPayload({
@@ -462,20 +462,36 @@ test('د پوښتنو ځوابونه، ویب لټون او AI لنډیز د ډ�
     authSessionSaved: true,
     aiKeyConfigured: true,
   });
-  assert.equal(health.webSearch, false);
-  assert.equal(health.aiSummarization, false);
+  assert.equal(health.questionAnswersEnabled, true);
+  assert.equal(health.webSearch, true);
+  assert.equal(health.aiSummarization, true);
+  assert.equal(health.privateQuestionAnswersEnabled, false);
+  assert.equal(health.privateQuestionAnswersConfigured, false);
 
-  // یوازې څرګند Environment تنظیمات دغه برخې بېرته فعالولای شي.
-  const explicitlyEnabled = loadRuntimeConfig({
-    ENABLE_GROUP_QA: 'true',
-    ENABLE_PRIVATE_QA: 'true',
-    ENABLE_INTERNET_SEARCH: 'true',
-    ENABLE_AI_SUMMARIZATION: 'true',
+  // د مالک یوازینۍ شمېره باید په محرم تنظیماتو کې له اصلي مالک شمېرې سره برابره وي.
+  const ownerConfigured = loadRuntimeConfig({
+    FULL_MODERATION_EXEMPT_PHONE_NUMBER: '+1 (202) 555-0100',
+    PRIVATE_QA_ALLOWED_NUMBERS: '12025550100',
   });
-  assert.equal(explicitlyEnabled.features.groupQA, true);
-  assert.equal(explicitlyEnabled.features.privateQA, true);
-  assert.equal(explicitlyEnabled.features.internetSearch, true);
-  assert.equal(explicitlyEnabled.features.aiSummarization, true);
+  const ownerHealth = buildHealthPayload({
+    runtimeConfig: ownerConfigured,
+    whatsappConnectionState: 'connected',
+    authSessionSaved: true,
+    aiKeyConfigured: true,
+  });
+  assert.equal(ownerHealth.privateQuestionAnswersEnabled, true);
+
+  // څرګند Environment ارزښتونه لا هم د ډیفالټ حالت override کولای شي.
+  const explicitlyDisabled = loadRuntimeConfig({
+    ENABLE_GROUP_QA: 'false',
+    ENABLE_PRIVATE_QA: 'false',
+    ENABLE_INTERNET_SEARCH: 'false',
+    ENABLE_AI_SUMMARIZATION: 'false',
+  });
+  assert.equal(explicitlyDisabled.features.groupQA, false);
+  assert.equal(explicitlyDisabled.features.privateQA, false);
+  assert.equal(explicitlyDisabled.features.internetSearch, false);
+  assert.equal(explicitlyDisabled.features.aiSummarization, false);
 });
 
 
