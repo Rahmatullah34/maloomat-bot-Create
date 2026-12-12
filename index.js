@@ -137,7 +137,7 @@ const WARNING_MUTE_ENABLED = runtimeConfig.warningMute.enabled;
 const WARNING_MUTE_DURATION_MINUTES = runtimeConfig.warningMute.durationMinutes;
 const WARNING_MUTE_DURATION_MS = runtimeConfig.warningMute.durationMs;
 
-// د AI خدمت د AI_PROVIDER له مخې ټاکل کېږي. د ازموینې لپاره OpenRouter لا هم موجود ساتل شوی.
+// د متني AI ټول خدمتونه یوازې د OpenRouter له لارې چلېږي.
 // د متني AI ټول خدمتونه یوازې د OpenRouter له لارې چلېږي.
 const activeAIConfigured = Boolean(readOpenRouterApiKey());
 const generateCreativeText = createOpenRouterCreativeGenerator({
@@ -182,7 +182,7 @@ const answerWithKnowledge = createAnswerEngine({
   isAIConfigured: () => activeAIConfigured,
   getAfghanistanDateContext,
   generateCreativeText,
-  generateImage,
+  generateImage: null,
   getWeatherAnswer,
 });
 
