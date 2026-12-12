@@ -31,6 +31,7 @@ const {
   TEMPORARY_MUTE_DEFAULT_MS,
   rememberMessage,
   recordGroupMessage,
+  BURST_WARNING_COOLDOWN_MS,
   recordRepeatedMessage,
   recordViolationWarning,
   shouldSendWarningNow,
@@ -356,9 +357,10 @@ test('recordRepeatedMessage: درېم تکرار حذفیږي', () => {
   assert.equal(result.shouldDelete, true);
 });
 
-test('shouldSendWarningNow: دویم اخطار په ۳۰ ثانیو کې نه استوي', () => {
+test('shouldSendWarningNow: په پنځو دقیقو کې تکراري اخطار نه استوي', () => {
   const jid = 'test-warn@g.us';
   const user = '55555555555@s.whatsapp.net';
+  assert.equal(BURST_WARNING_COOLDOWN_MS, 5 * 60 * 1000);
   assert.equal(shouldSendWarningNow(jid, user), true);
   assert.equal(shouldSendWarningNow(jid, user), false);
 });
@@ -444,14 +446,14 @@ test('تایید شوی اډمین د چټک او تکراري سپم له اخ�
   assert.match(handlerSrc, /if\s*\(!isSenderGroupAdmin && !isFullModerationExempt\)\s*\{\s*const repeated = recordRepeatedMessage/,
     'د تکراري سپم حذف باید یوازې پر عادي غړو تطبیق شي');
 });
-test('د پوښتنو ځوابونه، انټرنېټي لټون او AI لنډیز د مرکزي تنظیماتو له مخې فعال دي', () => {
+test('د پوښتنو ځوابونه، ویب لټون او AI لنډیز د ډیفالټ له مخې بند دي', () => {
   const { loadRuntimeConfig } = require('../lib/runtime-config');
   const { buildHealthPayload } = require('../lib/health');
   const config = loadRuntimeConfig({});
-  assert.equal(config.features.groupQA, true);
-  assert.equal(config.features.privateQA, true);
-  assert.equal(config.features.internetSearch, true);
-  assert.equal(config.features.aiSummarization, true);
+  assert.equal(config.features.groupQA, false);
+  assert.equal(config.features.privateQA, false);
+  assert.equal(config.features.internetSearch, false);
+  assert.equal(config.features.aiSummarization, false);
   assert.equal(config.features.linkModeration, true);
 
   const health = buildHealthPayload({
@@ -460,8 +462,20 @@ test('د پوښتنو ځوابونه، انټرنېټي لټون او AI لنډ�
     authSessionSaved: true,
     aiKeyConfigured: true,
   });
-  assert.equal(health.webSearch, true);
-  assert.equal(health.aiSummarization, true);
+  assert.equal(health.webSearch, false);
+  assert.equal(health.aiSummarization, false);
+
+  // یوازې څرګند Environment تنظیمات دغه برخې بېرته فعالولای شي.
+  const explicitlyEnabled = loadRuntimeConfig({
+    ENABLE_GROUP_QA: 'true',
+    ENABLE_PRIVATE_QA: 'true',
+    ENABLE_INTERNET_SEARCH: 'true',
+    ENABLE_AI_SUMMARIZATION: 'true',
+  });
+  assert.equal(explicitlyEnabled.features.groupQA, true);
+  assert.equal(explicitlyEnabled.features.privateQA, true);
+  assert.equal(explicitlyEnabled.features.internetSearch, true);
+  assert.equal(explicitlyEnabled.features.aiSummarization, true);
 });
 
 
