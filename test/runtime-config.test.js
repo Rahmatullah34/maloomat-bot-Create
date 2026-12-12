@@ -37,6 +37,7 @@ test('enables the full question-answering stack and medium model reasoning by de
   assert.equal(config.features.internetSearch, true);
   assert.equal(config.features.aiSummarization, true);
   assert.equal(config.features.linkModeration, true);
+  assert.equal(config.features.welcomeMessage, false);
   assert.equal(config.ai.reasoningEffort, 'medium');
 });
 
@@ -47,6 +48,7 @@ test('loads feature flags, bounded limits, and private allowlists from environme
     ENABLE_INTERNET_SEARCH: 'off',
     ENABLE_AI_SUMMARIZATION: '1',
     ENABLE_LINK_MODERATION: 'yes',
+    ENABLE_WELCOME_MESSAGE: 'true',
     WARNING_MUTE_DURATION_MINUTES: '1800',
     AI_MAX_OUTPUT_TOKENS: '2600',
     OPENROUTER_REASONING_EFFORT: 'high',
@@ -64,6 +66,7 @@ test('loads feature flags, bounded limits, and private allowlists from environme
   assert.equal(config.features.internetSearch, false);
   assert.equal(config.features.aiSummarization, true);
   assert.equal(config.features.linkModeration, true);
+  assert.equal(config.features.welcomeMessage, true);
   assert.equal(config.warningMute.durationMinutes, 1440);
   assert.equal(config.ai.maxOutputTokens, 2600);
   assert.equal(config.ai.reasoningEffort, 'high');
