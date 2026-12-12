@@ -77,6 +77,33 @@ test('uses configured Cloudflare AI for no-source fallback without an OpenRouter
   assert.match(context.messages[0], /Cloudflare د بدیل ځواب/);
 });
 
+test('uses the curated Al-Hidayah entry instead of a generic or incomplete web summary', async () => {
+  const localAnswer = '📘 د الهدایة لیکوال برهان‌الدین المرغیناني دی؛ کتاب طهارت، عبادات، نکاح، معاملات او قضا رانغاړي. Cambridge University Press.';
+  const context = makeDependencies({
+    answerFromOfflineKnowledge: () => localAnswer,
+    requiresFactualSourceEvidence: () => true,
+    searchInternet: async () => {
+      state.searches += 1;
+      return [{ title: 'Weak generic result', snippet: 'Hanafi fiqh book' }];
+    },
+  });
+  const answer = createAnswerEngine(context.dependencies);
+  const handled = await answer(
+    {},
+    'group@g.us',
+    'sender@s.whatsapp.net',
+    'الهدایه کتاب چا لیکی او کوم مسایل لری؟',
+    'member',
+  );
+
+  assert.equal(handled, true);
+  assert.equal(context.state.searches, 0);
+  assert.equal(context.state.summaries, 0);
+  assert.match(context.messages[0], /برهان‌الدین المرغیناني/);
+  assert.match(context.messages[0], /طهارت/);
+  assert.match(context.messages[0], /Cambridge University Press/);
+});
+
 test('answers current Afghanistan date questions deterministically from the Kabul clock', async () => {
   const context = makeDependencies({
     getAfghanistanDateContext: () => ({
