@@ -2,7 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { canonicalResultUrl, canUseUnverifiedGeneralKnowledgeFallback, getAfghanistanDateContext, isCompleteAIAnswer } = require('../lib/research-engine');
+const { canonicalResultUrl, canUseUnverifiedGeneralKnowledgeFallback, getAfghanistanDateContext, isCompleteAIAnswer, formatVerifiedSourceLinks, formatInternetResults } = require('../lib/research-engine');
 
 test('rejects empty, cut-off, or unbalanced-Markdown AI answers', () => {
   assert.equal(isCompleteAIAnswer(''), false);
@@ -48,6 +48,20 @@ test('does not use a general-knowledge fallback for current updates or explicit 
   );
 });
 
+
+test('never renders raw source URLs in user-facing search summaries', () => {
+  const sources = [{
+    title: 'NASA Earth Fact Sheet',
+    url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html',
+    provider: 'NASA',
+    snippet: 'Earth is an oblate spheroid.',
+  }];
+  assert.equal(formatVerifiedSourceLinks(sources), '');
+  const text = formatInternetResults('د ځمکې بڼه څه ده؟', sources);
+  assert.match(text, /NASA Earth Fact Sheet/);
+  assert.match(text, /Earth is an oblate spheroid/);
+  assert.doesNotMatch(text, /https?:\/\//i);
+});
 
 test('uses the real Asia/Kabul date and Afghan Solar Hijri calendar instead of a stale model date', () => {
   const current = getAfghanistanDateContext(new Date('2026-11-05T15:07:00.000Z'));

@@ -200,7 +200,7 @@ test('answers a stable local-knowledge question without calling external provide
   assert.match(context.messages[0], /محلي زېرمې/);
 });
 
-test('combines an AI summary with verified links when relevant search results exist', async () => {
+test('combines a grounded AI summary without exposing source URLs or link lists', async () => {
   const context = makeDependencies({
     buildAnswerPlan: () => ({ category: 'general', detailed: true }),
     searchInternet: async () => {
@@ -219,11 +219,52 @@ test('combines an AI summary with verified links when relevant search results ex
   assert.equal(context.state.searches, 1);
   assert.equal(context.state.summaries, 1);
   assert.match(context.messages[0], /د ازموینې لنډیز/);
-  assert.match(context.messages[0], /تایید شوو سرچینو لینکونه/);
+  assert.doesNotMatch(context.messages[0], /تایید شوو سرچینو لینکونه|https?:\/\//i);
   assert.match(context.messages[0], /د افغان AI ځواب/);
   assert.match(context.messages[0], /🗺️/);
   assert.doesNotMatch(context.messages[0], /🇦🇫/);
   assert.doesNotMatch(context.messages[0], /د AI ځواب/);
+});
+
+test('removes raw URLs from stored local knowledge while retaining readable source names', async () => {
+  const context = makeDependencies({
+    answerFromOfflineKnowledge: () => '📚 د کتاب پېژندنه\n\n📖 سرچینې: Cambridge University Press: https://www.cambridge.org/book/123',
+  });
+  const answer = createAnswerEngine(context.dependencies);
+  const handled = await answer({}, 'group@g.us', 'sender@s.whatsapp.net', 'دا کتاب څه دی؟', 'member');
+  assert.equal(handled, true);
+  assert.match(context.messages[0], /Cambridge University Press/);
+  assert.doesNotMatch(context.messages[0], /https?:\/\//i);
+});
+
+test('does not present one-sided evidence as a complete answer to a mixed religion-science question', async () => {
+  const context = makeDependencies({
+    buildAnswerPlan: () => ({ category: 'science', detailed: true, mixedReligionScience: true }),
+    requiresFactualSourceEvidence: () => true,
+    searchInternet: async () => {
+      context.state.searches += 1;
+      return [{
+        title: 'Earth Fact Sheet',
+        url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html',
+        snippet: 'Earth is an oblate spheroid.',
+        provider: 'NASA',
+      }];
+    },
+    filterTrustedReligiousSources: () => [],
+    summarizeSourcesInPashto: async () => null,
+  });
+  const answer = createAnswerEngine(context.dependencies);
+  const handled = await answer(
+    {},
+    'group@g.us',
+    'sender@s.whatsapp.net',
+    'ایا ځمکه هواره ده که کروي او قرآن کریم په دې اړه څه وايي؟',
+    'member',
+  );
+  assert.equal(handled, true);
+  assert.equal(context.state.searches, 1);
+  assert.match(context.messages[0], /قطعي نتیجه نه وړاندې کوم/);
+  assert.doesNotMatch(context.messages[0], /Earth Fact Sheet|https?:/i);
 });
 
 test('labels a source-required answer as unverified when no online source was found', async () => {
