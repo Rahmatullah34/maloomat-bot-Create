@@ -18,7 +18,7 @@
 - `PRIVATE_QA_ALLOWED_NUMBERS` — د شخصي چټ لپاره یوازې یوه شمېره، د هېواد له کوډ سره. دا باید له `FULL_MODERATION_EXEMPT_PHONE_NUMBER` سره عیناً برابره وي؛ څو شمېرې یا د بل چا شمېره شخصي چټ بندوي. ارزښت یوازې په SillyDev کې وساتئ، په GitHub کې یې مه لیکئ.
 - `PRIVATE_QA_ALLOWED_LIDS` — د مالک د تایید شوي WhatsApp LID لېست؛ یوازې په محلي محرم فایل کې ساتل کېږي. `PRIVATE_QA_OWNER_CLAIM_CODE` یو ځلنی پټ کوډ دی چې مالک یې په شخصي چټ کې استوي؛ بوټ د هماغې LID پېژندپاڼه ثبتوي او کوډ مصرفوي. `PRIVATE_QA_OWNER_CLAIMED` د بیا کارونې مخه نیسي. دا ارزښتونه په GitHub کې مه لیکئ.
 - `FULL_MODERATION_EXEMPT_PHONE_NUMBER` — د مالک اصلي WhatsApp شمېره؛ د شخصي چټ یوازینی مجاز کاروونکی همدا شمېره ده.
-- `ENABLE_GROUP_QA`، `ENABLE_PRIVATE_QA`، `ENABLE_INTERNET_SEARCH`، `ENABLE_AI_SUMMARIZATION`، `ENABLE_LINK_MODERATION` — د اړوندو ځانګړنو د فعال/بندولو لپاره؛ ډیفالټ ارزښتونه `true` دي.
+- `ENABLE_GROUP_QA`، `ENABLE_PRIVATE_QA`، `ENABLE_INTERNET_SEARCH`، `ENABLE_AI_SUMMARIZATION`، `ENABLE_LINK_MODERATION` — د اړوندو ځانګړنو د فعال/بندولو لپاره؛ د ګروپ/خصوصي Q&A، انټرنېټي لټون او AI لنډیز ډیفالټ `false` دي؛ د لینک مدیریت ډیفالټ `true` دی. که Environment کې دا متغیرونه په څرګند ډول تنظیم شوي وي، هماغه ارزښت لومړیتوب لري.
 - `AI_PROVIDER` — د متني AI ازموینې/اصلي خدمت ټاکي: `openrouter` (ډیفالټ) یا `cloudflare`. د Cloudflare د لیکنې او د ویب سرچینو لنډیز د ازموینې لپاره `cloudflare` وټاکئ؛ تر بریالۍ ازموینې مخکې OpenRouter مه لرې کوئ.
 - `CLOUDFLARE_AI_TEXT_MODEL` — د Cloudflare Workers AI د متن ماډل؛ ډیفالټ: `@cf/zai-org/glm-4.7-flash`.
 - `OPENROUTER_MODEL` — د OpenRouter د عادي متني ځوابونو ماډل؛ ډیفالټ: `openai/gpt-6-luna`.
