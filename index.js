@@ -17,12 +17,10 @@ const { installSensitiveLogRedaction } = require('./lib/safe-console');
 installSensitiveLogRedaction();
 const express = require('express');
 const { classifyRemoteJid, shouldHandleNotifyEvent } = require('./lib/message-router');
-const { runtimeConfig, readOpenRouterApiKey, readCloudflareApiToken } = require('./lib/runtime-config');
+const { runtimeConfig, readOpenRouterApiKey } = require('./lib/runtime-config');
 const { buildHealthPayload } = require('./lib/health');
 const { createAnswerEngine } = require('./lib/answer-engine');
 const { createOpenRouterCreativeGenerator } = require('./lib/creative-services');
-const { createCloudflareCreativeGenerator } = require('./lib/cloudflare-chat');
-const { createCloudflareImageGenerator } = require('./lib/cloudflare-image-generator');
 const { createMessageHandler } = require('./lib/message-handler');
 const { createImageQuestionExtractor } = require('./lib/image-question');
 const { createWeatherService } = require('./lib/weather-service');
@@ -140,31 +138,13 @@ const WARNING_MUTE_DURATION_MINUTES = runtimeConfig.warningMute.durationMinutes;
 const WARNING_MUTE_DURATION_MS = runtimeConfig.warningMute.durationMs;
 
 // د AI خدمت د AI_PROVIDER له مخې ټاکل کېږي. د ازموینې لپاره OpenRouter لا هم موجود ساتل شوی.
-const cloudflareAIConfigured = Boolean(runtimeConfig.image.cloudflareAccountId && readCloudflareApiToken());
-const activeAIConfigured = runtimeConfig.ai.provider === 'cloudflare'
-  ? cloudflareAIConfigured
-  : Boolean(readOpenRouterApiKey());
-const generateCreativeText = runtimeConfig.ai.provider === 'cloudflare'
-  ? createCloudflareCreativeGenerator({
-      accountId: runtimeConfig.image.cloudflareAccountId,
-      apiToken: readCloudflareApiToken(),
-      model: runtimeConfig.ai.cloudflareTextModel,
-      maxTokens: runtimeConfig.ai.maxOutputTokens,
-      dailyLimit: 30,
-    })
-  : createOpenRouterCreativeGenerator({
-      apiKey: readOpenRouterApiKey(),
-      model: runtimeConfig.ai.creativeModel,
-      maxTokens: runtimeConfig.ai.maxOutputTokens,
-      dailyLimit: 30,
-    });
-
-// د عکس تولید اختیاري دی؛ تر Cloudflare حساب او API Token مخکې نه چلېږي.
-const generateImage = createCloudflareImageGenerator({
-  accountId: runtimeConfig.image.cloudflareAccountId,
-  apiToken: readCloudflareApiToken(),
-  model: runtimeConfig.image.cloudflareModel,
-  dailyLimit: 50,
+// د متني AI ټول خدمتونه یوازې د OpenRouter له لارې چلېږي.
+const activeAIConfigured = Boolean(readOpenRouterApiKey());
+const generateCreativeText = createOpenRouterCreativeGenerator({
+  apiKey: readOpenRouterApiKey(),
+  model: runtimeConfig.ai.creativeModel,
+  maxTokens: runtimeConfig.ai.maxOutputTokens,
+  dailyLimit: 30,
 });
 
 // د افغانستان لپاره د هوا ژوندی خدمت؛ د OpenRouter کیلي ته اړتیا نه لري.
@@ -231,9 +211,7 @@ app.get('/health', (_req, res) => {
     englishCourse: englishCourse.getStatus(),
     aiKeyConfigured: activeAIConfigured,
     creativeTextConfigured: activeAIConfigured,
-    imageGenerationConfigured: Boolean(
-      runtimeConfig.image.cloudflareAccountId && readCloudflareApiToken()
-    ),
+    imageGenerationConfigured: false,
     knowledgeEntries: OFFLINE_KNOWLEDGE.length,
   }));
 });
@@ -846,8 +824,8 @@ async function startBot() {
             'د پوښتنو ځوابونه: ' + (ENABLE_GROUP_QA ? 'فعال' : 'موقتي بند') +
             '؛ ویب لټون: ' + (ENABLE_GROUP_QA && ENABLE_INTERNET_SEARCH ? 'فعال' : 'بند') +
             '؛ شخصي چټ: ' + (ENABLE_PRIVATE_QA && ENABLE_GROUP_QA && PRIVATE_QA_OWNER_ONLY ? 'فعال (یوازې مالک)' : 'بند/یوازې د مالک شمېره تنظیم کړئ') +
-            '؛ تخلیقي لیکنې/مقالې/کتاب: ' + (activeAIConfigured ? 'فعال (' + (runtimeConfig.ai.provider === 'cloudflare' ? 'Cloudflare Workers AI' : 'OpenRouter') + ')' : 'د AI حسابي تنظیماتو ته اړتیا لري') +
-            '؛ د عکس جوړول: ' + (runtimeConfig.image.cloudflareAccountId && readCloudflareApiToken() ? 'فعال' : 'د Cloudflare تنظیماتو ته اړتیا لري') +
+            '؛ تخلیقي لیکنې/مقالې/کتاب: ' + (activeAIConfigured ? 'فعال (' + 'OpenRouter' + ')' : 'د AI حسابي تنظیماتو ته اړتیا لري') +
+            '؛ د عکس جوړول: ' + 'بند (د عکس جوړولو خدمت نه کارول کېږي)' +
             '؛ د محلي معلوماتو شمېر: ' + OFFLINE_KNOWLEDGE.length
           );
 
