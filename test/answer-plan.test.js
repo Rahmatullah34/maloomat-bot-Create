@@ -29,6 +29,17 @@ test('recognizes health, religion, science, translation, and current topics', ()
   assert.equal(classifyQuestion('د افغانستان تازه خبرونه څه دي؟'), 'current');
 });
 
+test('separates mixed Quran and empirical science questions and requests both evidence types', () => {
+  const question = 'ایا ځمکه هواره ده که کروي او قرآن کریم په دې اړه څه وايي؟';
+  const plan = buildAnswerPlan(question);
+  assert.equal(plan.category, 'science');
+  assert.equal(plan.mixedReligionScience, true);
+  assert.match(plan.instructions, /قرآني متن، ژباړه، د مفسر تفسیر او علمي مشاهده سره مه ګډوه/);
+  const hints = getResearchQueryHints(question);
+  assert.ok(hints.some(query => /Quran.*earth.*tafsir/i.test(query)));
+  assert.ok(hints.some(query => /Earth shape.*oblate spheroid.*NASA/i.test(query)));
+});
+
 test('classifies religious questions across Islamic and other faith topics', () => {
   for (const question of [
     'د قیامت وړې نښې کومې دي؟',
