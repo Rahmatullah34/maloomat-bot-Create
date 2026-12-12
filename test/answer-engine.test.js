@@ -242,6 +242,7 @@ test('keeps verified Quran and scientific evidence separate for mixed questions'
   const context = makeDependencies({
     buildAnswerPlan: () => ({ category: 'science', detailed: true, mixedReligionScience: true }),
     requiresFactualSourceEvidence: () => true,
+    requestsInternetSearch: () => true,
     searchInternet: async () => {
       context.state.searches += 1;
       return [
@@ -270,7 +271,7 @@ test('keeps verified Quran and scientific evidence separate for mixed questions'
     {},
     'group@g.us',
     'sender@s.whatsapp.net',
-    'ایا ځمکه هواره ده که کروي او قرآن کریم په دې اړه څه وايي؟',
+    'ایا ځمکه کروي ده او قرآن کریم د ځمکې په اړه څه وايي؟',
     'member',
   );
 
