@@ -26,7 +26,7 @@ test('answers Al-Hidayah author and subject questions with a sourced Pashto over
   assert.match(answer || '', /طهارت/);
   assert.match(answer || '', /مالي معاملات/);
   assert.match(answer || '', /Cambridge University Press/);
-  assert.match(answer || '', /turath\\.io\\/book\\/11820/);
+  assert.match(answer || '', /turath\.io\/book\/11820/);
 });
 
 test('answers a crypto-definition question from the local entry without external search', () => {
