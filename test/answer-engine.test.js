@@ -284,6 +284,36 @@ test('keeps verified Quran and scientific evidence separate for mixed questions'
   assert.doesNotMatch(context.messages[0], /https?:\/\//i);
 });
 
+test('does not present one-sided evidence as a complete answer to a mixed religion-science question', async () => {
+  const context = makeDependencies({
+    buildAnswerPlan: () => ({ category: 'science', detailed: true, mixedReligionScience: true }),
+    requiresFactualSourceEvidence: () => true,
+    searchInternet: async () => {
+      context.state.searches += 1;
+      return [{
+        title: 'Earth Fact Sheet',
+        url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html',
+        snippet: 'Earth is an oblate spheroid.',
+        provider: 'NASA',
+      }];
+    },
+    filterTrustedReligiousSources: () => [],
+    summarizeSourcesInPashto: async () => null,
+  });
+  const answer = createAnswerEngine(context.dependencies);
+  const handled = await answer(
+    {},
+    'group@g.us',
+    'sender@s.whatsapp.net',
+    'ایا ځمکه هواره ده که کروي او قرآن کریم په دې اړه څه وايي؟',
+    'member',
+  );
+  assert.equal(handled, true);
+  assert.equal(context.state.searches, 1);
+  assert.match(context.messages[0], /قطعي نتیجه نه وړاندې کوم/);
+  assert.doesNotMatch(context.messages[0], /Earth Fact Sheet|https?:/i);
+});
+
 test('labels a source-required answer as unverified when no online source was found', async () => {
   const context = makeDependencies({
     buildAnswerPlan: () => ({ category: 'history', detailed: true }),
