@@ -18,12 +18,13 @@
 - `PRIVATE_QA_ALLOWED_NUMBERS` — د شخصي چټ لپاره یوازې یوه شمېره، د هېواد له کوډ سره. دا باید له `FULL_MODERATION_EXEMPT_PHONE_NUMBER` سره عیناً برابره وي؛ څو شمېرې یا د بل چا شمېره شخصي چټ بندوي. ارزښت یوازې په SillyDev کې وساتئ، په GitHub کې یې مه لیکئ.
 - `PRIVATE_QA_ALLOWED_LIDS` — د مالک د تایید شوي WhatsApp LID لېست؛ یوازې په محلي محرم فایل کې ساتل کېږي. `PRIVATE_QA_OWNER_CLAIM_CODE` یو ځلنی پټ کوډ دی چې مالک یې په شخصي چټ کې استوي؛ بوټ د هماغې LID پېژندپاڼه ثبتوي او کوډ مصرفوي. `PRIVATE_QA_OWNER_CLAIMED` د بیا کارونې مخه نیسي. دا ارزښتونه په GitHub کې مه لیکئ.
 - `FULL_MODERATION_EXEMPT_PHONE_NUMBER` — د مالک اصلي WhatsApp شمېره؛ د شخصي چټ یوازینی مجاز کاروونکی همدا شمېره ده.
-- `ENABLE_GROUP_QA`، `ENABLE_PRIVATE_QA`، `ENABLE_INTERNET_SEARCH`، `ENABLE_AI_SUMMARIZATION`، `ENABLE_LINK_MODERATION` — د اړوندو ځانګړنو د فعال/بندولو لپاره؛ د ګروپ/خصوصي Q&A، انټرنېټي لټون او AI لنډیز ډیفالټ `false` دي؛ د لینک مدیریت ډیفالټ `true` دی. که Environment کې دا متغیرونه په څرګند ډول تنظیم شوي وي، هماغه ارزښت لومړیتوب لري.
+- `ENABLE_GROUP_QA`، `ENABLE_PRIVATE_QA`، `ENABLE_INTERNET_SEARCH`، `ENABLE_AI_SUMMARIZATION`، `ENABLE_LINK_MODERATION` — د اړوندو ځانګړنو د فعال/بندولو لپاره؛ د ګروپ Q&A، شخصي Q&A، انټرنېټي لټون او AI ځوابونه ډیفالټ `true` دي؛ د لینک مدیریت هم ډیفالټ `true` دی. که Environment کې کوم متغیر په څرګند ډول `false` وي، هماغه ارزښت لومړیتوب لري. شخصي Q&A بیا هم یوازې د مالک یوې تایید شوې شمېرې ته ځواب ورکوي.
 - `AI_PROVIDER` — د متني AI ازموینې/اصلي خدمت ټاکي: `openrouter` (ډیفالټ) یا `cloudflare`. د Cloudflare د لیکنې او د ویب سرچینو لنډیز د ازموینې لپاره `cloudflare` وټاکئ؛ تر بریالۍ ازموینې مخکې OpenRouter مه لرې کوئ.
 - `CLOUDFLARE_AI_TEXT_MODEL` — د Cloudflare Workers AI د متن ماډل؛ ډیفالټ: `@cf/zai-org/glm-4.7-flash`.
 - `OPENROUTER_MODEL` — د OpenRouter د عادي متني ځوابونو ماډل؛ ډیفالټ: `openai/gpt-6-luna`.
 - `OPENROUTER_VISION_MODEL` — د عکس دننه د پوښتنو لوستلو ماډل؛ ډیفالټ: `openrouter/free` چې له وړیا او د عکس لوستلو وړ ماډلونو څخه یو انتخابوي. د بدلولو لپاره د OpenRouter له image-input ملاتړ لرونکی ماډل وټاکئ.
-- `AI_MAX_OUTPUT_TOKENS` — د AI د ځواب اعظمي اوږدوالی؛ ډیفالټ `1400` دی؛ له `500` تر `2000` پورې ارزښت منل کېږي. لوړ حد د اوږد ځواب امکان زیاتوي، خو دقت نه تضمینوي.
+- `AI_MAX_OUTPUT_TOKENS` — د AI د ځواب اعظمي اوږدوالی؛ ډیفالټ `2000` دی؛ له `500` تر `3000` پورې ارزښت منل کېږي. لوړ حد د اوږد ځواب امکان زیاتوي، خو دقت نه تضمینوي.
+- `OPENROUTER_REASONING_EFFORT` — د OpenRouter د استدلال کچه؛ ډیفالټ `medium` ده. `low`، `medium`، `high` او `xhigh` هم ټاکل کېدای شي؛ لوړه کچه د ځواب وخت او د API د مصرف امکان زیاتوي.
 
 ## ازموینې
 
@@ -144,7 +145,7 @@
 
 ## د مفصل پښتو ځوابونو فعالول
 
-د سرچینو د پایلو پر بنسټ د مفصل، منظم او سرچینه‌محوره پښتو ځواب لپاره OpenRouter API کارول کېږي، که API key تنظیم وي. د OpenRouter حساب او API key جوړ کړئ، بیا د SillyDev د Environment Variables/Secrets برخه کې دا ارزښتونه تنظیم کړئ:
+د عادي، علمي او مفصلو پوښتنو لپاره OpenRouter د GPT-6 Luna ماډل کاروي. د ځوابونو په جوړولو کې د پوښتنې ډول، د محلي معلوماتو زېرمه، د ویب سرچینو تړاو او د سرچینو اعتبار ارزول کېږي؛ د ماډل منځنۍ reasoning کچه هم فعاله ده. د دې خدمت د AI ځواب لپاره معتبر API key اړین دی. په SillyDev کې دا محرم ارزښتونه تنظیم کړئ:
 
 - `OPENROUTER_API_KEY` = ستاسې شخصي API key
 - `OPENROUTER_MODEL` = `openai/gpt-6-luna` (اختیاري؛ که نه وي، همدا ډیفالټ دی)
@@ -154,9 +155,9 @@
 ## فعالول او ازموینه
 
 1. په SillyDev کې پروژه Restart یا Redeploy کړئ څو د GitHub تازه کوډ پورته شي؛ یوازې د GitHub Merge د SillyDev سرور نه بیاپیلوي.
-2. د بوټ د HTTP خدمت د `/health` مسیر وګورئ. د اوسنیو default تنظیماتو له مخې باید `mode: "group-moderation-only"`، `questionAnswersEnabled: false`، `webSearch: false` او `aiSummarization: false` وي. د لینک مدیریت په ډیفالټ فعال دی.
+2. د بوټ د HTTP خدمت د `/health` مسیر وګورئ. د نوي default له مخې باید `mode: "group-moderation+qa"`، `questionAnswersEnabled: true` او `webSearch: true` وي. `aiSummarization` یوازې هغه وخت `true` وي چې د AI ټاکل شوی Provider او API key سم تنظیم وي. `privateQuestionAnswersEnabled` یوازې د مالک د سمې یوې شمېرې د خوندي allowlist له برابرېدو وروسته `true` کېږي.
 3. د WhatsApp ګروپ کې د عادي غړي له حسابه په ۳۰ ثانیو کې ۳ پیغامونه ولېږئ؛ درې واړه منل کېږي، څلورم د سپام په توګه نښه/حذف کېږي. د تایید شوي ګروپ مدیر پیغامونه د اتومات حذف او اخطار څخه معاف دي.
-4. که وروسته Q&A یا ویب لټون بېرته فعالول غواړئ، په SillyDev Environment کې اړوند `ENABLE_GROUP_QA`، `ENABLE_PRIVATE_QA`، `ENABLE_INTERNET_SEARCH` یا `ENABLE_AI_SUMMARIZATION` متغیر په څرګند ډول `true` کړئ.
+4. د پوښتنې په پای کې `؟` یا `?` ولیکئ؛ بېلګه: `د افغانستان پلازمېنه کوم ښار دی؟`. د ټولو سویچونو ډیفالټ فعال دي، خو که په SillyDev کې یې پخوا `false` ثبت کړي وي، هماغه زوړ Environment ارزښت یې بند ساتي؛ هغه متغیرونه لرې کړئ یا یې `true` کړئ. شخصي Q&A یوازې د مالک له تایید شوې شمېرې سره خلاصېږي.
 
 ## د WhatsApp ناستې ذخیره
 
