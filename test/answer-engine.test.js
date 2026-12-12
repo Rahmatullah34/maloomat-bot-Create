@@ -200,7 +200,7 @@ test('answers a stable local-knowledge question without calling external provide
   assert.match(context.messages[0], /محلي زېرمې/);
 });
 
-test('combines an AI summary with verified links when relevant search results exist', async () => {
+test('combines a grounded AI summary without exposing source URLs or link lists', async () => {
   const context = makeDependencies({
     buildAnswerPlan: () => ({ category: 'general', detailed: true }),
     searchInternet: async () => {
@@ -219,11 +219,69 @@ test('combines an AI summary with verified links when relevant search results ex
   assert.equal(context.state.searches, 1);
   assert.equal(context.state.summaries, 1);
   assert.match(context.messages[0], /د ازموینې لنډیز/);
-  assert.match(context.messages[0], /تایید شوو سرچینو لینکونه/);
+  assert.doesNotMatch(context.messages[0], /تایید شوو سرچینو لینکونه|https?:\/\//i);
   assert.match(context.messages[0], /د افغان AI ځواب/);
   assert.match(context.messages[0], /🗺️/);
   assert.doesNotMatch(context.messages[0], /🇦🇫/);
   assert.doesNotMatch(context.messages[0], /د AI ځواب/);
+});
+
+test('removes raw URLs from stored local knowledge while retaining readable source names', async () => {
+  const context = makeDependencies({
+    answerFromOfflineKnowledge: () => '📚 د کتاب پېژندنه\n\n📖 سرچینې: Cambridge University Press: https://www.cambridge.org/book/123',
+  });
+  const answer = createAnswerEngine(context.dependencies);
+  const handled = await answer({}, 'group@g.us', 'sender@s.whatsapp.net', 'دا کتاب څه دی؟', 'member');
+  assert.equal(handled, true);
+  assert.match(context.messages[0], /Cambridge University Press/);
+  assert.doesNotMatch(context.messages[0], /https?:\/\//i);
+});
+
+test('keeps verified Quran and scientific evidence separate for mixed questions', async () => {
+  let summarizedSources = [];
+  const context = makeDependencies({
+    buildAnswerPlan: () => ({ category: 'science', detailed: true, mixedReligionScience: true }),
+    requiresFactualSourceEvidence: () => true,
+    searchInternet: async () => {
+      context.state.searches += 1;
+      return [
+        {
+          title: 'Surah Al-Hijr 15:22 — Quran text and commentary',
+          url: 'https://quran.com/15/22',
+          snippet: 'Arabic Quran text and verse reference: Al-Hijr 15:22.',
+          provider: 'Quran',
+        },
+        {
+          title: 'Earth Fact Sheet',
+          url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html',
+          snippet: 'Earth is an oblate spheroid, slightly flattened at the poles.',
+          provider: 'NASA',
+        },
+      ];
+    },
+    filterTrustedReligiousSources: results => results.filter(item => /quran\\.com/i.test(item.url)),
+    summarizeSourcesInPashto: async (_question, sources) => {
+      summarizedSources = sources;
+      return 'قرآني متن او علمي معلومات جلا ارزول شوي دي. https://example.org/should-not-appear';
+    },
+  });
+  const answer = createAnswerEngine(context.dependencies);
+  const handled = await answer(
+    {},
+    'group@g.us',
+    'sender@s.whatsapp.net',
+    'ایا ځمکه هواره ده که کروي او قرآن کریم په دې اړه څه وايي؟',
+    'member',
+  );
+
+  assert.equal(handled, true);
+  assert.equal(context.state.searches, 1);
+  assert.equal(context.state.summaries, 1);
+  assert.equal(summarizedSources.length, 2);
+  assert.ok(summarizedSources.some(item => item.evidenceType === 'دیني او تفسیري سرچینه'));
+  assert.ok(summarizedSources.some(item => item.evidenceType === 'علمي او تجربوي سرچینه'));
+  assert.match(context.messages[0], /قرآني متن او علمي معلومات/);
+  assert.doesNotMatch(context.messages[0], /https?:\/\//i);
 });
 
 test('labels a source-required answer as unverified when no online source was found', async () => {
