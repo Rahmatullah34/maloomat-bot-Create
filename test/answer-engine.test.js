@@ -276,7 +276,7 @@ test('keeps verified Quran and scientific evidence separate for mixed questions'
   );
 
   assert.equal(handled, true);
-  assert.equal(context.state.searches, 1);
+  assert.equal(context.state.searches, 1, JSON.stringify(context.messages));
   assert.equal(context.state.summaries, 1);
   assert.equal(summarizedSources.length, 2);
   assert.ok(summarizedSources.some(item => item.evidenceType === 'دیني او تفسیري سرچینه'));
