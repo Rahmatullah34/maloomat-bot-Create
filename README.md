@@ -153,9 +153,10 @@
 
 ## فعالول او ازموینه
 
-1. په SillyDev کې پروژه Restart یا Redeploy کړئ څو د GitHub تازه کوډ پورته شي.
-2. په WhatsApp کې پوښتنه یا روښانه معلوماتي غوښتنه ولیکئ. د `؟` یا `?` نښه اختیاري ده؛ بوټ د پښتو/دري پوښتنیزې کلمې، انګلیسي پوښتنې او روښانه غوښتنې هم پېژني. عادي سلامونه او عامې خبرې د پوښتنې په توګه نه لېږي.
-3. د بوټ د HTTP خدمت د `/health` مسیر وګورئ. د `webSearchProviders` ارزښت د لټون سرچینې ښيي؛ `aiSummarization: true` معنا لري چې د لنډیز API key تنظیم شوی دی.
+1. په SillyDev کې پروژه Restart یا Redeploy کړئ څو د GitHub تازه کوډ پورته شي؛ یوازې د GitHub Merge د SillyDev سرور نه بیاپیلوي.
+2. د بوټ د HTTP خدمت د `/health` مسیر وګورئ. د اوسنیو default تنظیماتو له مخې باید `mode: "group-moderation-only"`، `questionAnswersEnabled: false`، `webSearch: false` او `aiSummarization: false` وي. د لینک مدیریت په ډیفالټ فعال دی.
+3. د WhatsApp ګروپ کې د عادي غړي له حسابه په ۳۰ ثانیو کې ۳ پیغامونه ولېږئ؛ درې واړه منل کېږي، څلورم د سپام په توګه نښه/حذف کېږي. د تایید شوي ګروپ مدیر پیغامونه د اتومات حذف او اخطار څخه معاف دي.
+4. که وروسته Q&A یا ویب لټون بېرته فعالول غواړئ، په SillyDev Environment کې اړوند `ENABLE_GROUP_QA`، `ENABLE_PRIVATE_QA`، `ENABLE_INTERNET_SEARCH` یا `ENABLE_AI_SUMMARIZATION` متغیر په څرګند ډول `true` کړئ.
 
 ## د WhatsApp ناستې ذخیره
 
