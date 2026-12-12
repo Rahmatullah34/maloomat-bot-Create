@@ -306,7 +306,7 @@ test('shows separate grounded Quran and science excerpts when AI summarization f
       context.state.searches += 1;
       return sources;
     },
-    filterTrustedReligiousSources: results => results.filter(item => /quran\\.com/.test(item.url)),
+    filterTrustedReligiousSources: results => results.filter(item => String(item.url || '').includes('quran.com')),
     summarizeSourcesInPashto: async () => {
       context.state.summaries += 1;
       return null;
@@ -328,7 +328,7 @@ test('shows separate grounded Quran and science excerpts when AI summarization f
   assert.match(context.messages[0], /NOAA National Ocean Service/);
   assert.match(context.messages[0], /Earth is an irregularly shaped ellipsoid/);
   assert.match(context.messages[0], /آیت ژباړه او علمي اندازه‌ګیري جلا شواهد دي/);
-  assert.doesNotMatch(context.messages[0], /https?:\\/\\//i);
+  assert.ok(!context.messages[0].includes('https://') && !context.messages[0].includes('http://'));
 });
 
 test('does not present one-sided evidence as a complete answer to a mixed religion-science question', async () => {
