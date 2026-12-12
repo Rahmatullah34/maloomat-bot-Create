@@ -3,14 +3,15 @@
 const fs = require('fs');
 const path = require('path');
 
-const {
-  default: makeWASocket,
-  useMultiFileAuthState,
-  DisconnectReason,
-  fetchLatestBaileysVersion,
-  downloadMediaMessage,
-  WAMessageStubType,
-} = require('@whiskeysockets/baileys');
+// Baileys v7 is ESM-only; load it dynamically before starting the WhatsApp socket.
+const { loadBaileys } = require('./lib/baileys-loader');
+let baileysApi = null;
+const downloadMediaMessage = (...args) => {
+  if (typeof baileysApi?.downloadMediaMessage !== 'function') {
+    throw new Error('د Baileys media downloader لا دی چمتو شوی نه دی.');
+  }
+  return baileysApi.downloadMediaMessage(...args);
+};
 
 const P = require('pino');
 const { installSensitiveLogRedaction } = require('./lib/safe-console');
@@ -231,7 +232,8 @@ app.listen(
 // د WhatsApp ناسته یوازې په محلي فایلونو کې ساتل کېږي.
 async function getWhatsAppAuthState() {
   prepareAuthSessionForOneTimeReset();
-  return useMultiFileAuthState(AUTH_DIR);
+  if (!baileysApi) throw new Error('Baileys API لا نه دی پورته شوی.');
+  return baileysApi.useMultiFileAuthState(AUTH_DIR);
 }
 
 // 2. د WhatsApp تنظیمات
@@ -667,6 +669,10 @@ async function startBot() {
   isStarting = true;
 
   try {
+    // Load the ESM-only Baileys package once; keep the existing auth folder/session.
+    baileysApi = await loadBaileys();
+    console.log('✅ د WhatsApp Baileys انجن چمتو شو.');
+
     const {
       state,
       saveCreds,
@@ -676,7 +682,7 @@ async function startBot() {
 
     try {
       const latest =
-        await fetchLatestBaileysVersion();
+        await baileysApi.fetchLatestBaileysVersion();
 
       version = latest.version;
 
@@ -723,7 +729,7 @@ async function startBot() {
       socketConfig.version = version;
     }
 
-    const socket = makeWASocket(socketConfig);
+    const socket = baileysApi.default(socketConfig);
 
     currentSocket = socket;
 
@@ -825,6 +831,7 @@ async function startBot() {
             '؛ ویب لټون: ' + (ENABLE_GROUP_QA && ENABLE_INTERNET_SEARCH ? 'فعال' : 'بند') +
             '؛ شخصي چټ: ' + (ENABLE_PRIVATE_QA && ENABLE_GROUP_QA && PRIVATE_QA_OWNER_ONLY ? 'فعال (یوازې مالک)' : 'بند/یوازې د مالک شمېره تنظیم کړئ') +
             '؛ تخلیقي لیکنې/مقالې/کتاب: ' + (activeAIConfigured ? 'فعال (' + 'OpenRouter' + ')' : 'د AI حسابي تنظیماتو ته اړتیا لري') +
+            '؛ د AI لنډیز: ' + (ENABLE_AI_SUMMARIZATION && activeAIConfigured ? 'فعال' : ENABLE_AI_SUMMARIZATION ? 'د OpenRouter کیلي ته اړتیا لري' : 'بند') +
             '؛ د عکس جوړول: ' + 'بند (د عکس جوړولو خدمت نه کارول کېږي)' +
             '؛ د محلي معلوماتو شمېر: ' + OFFLINE_KNOWLEDGE.length
           );
@@ -860,7 +867,7 @@ async function startBot() {
           );
 
           if (
-            statusCode === DisconnectReason.loggedOut
+            statusCode === baileysApi.DisconnectReason.loggedOut
           ) {
             whatsappConnectionState = 'logged_out';
             console.error(
@@ -1110,7 +1117,7 @@ async function startBot() {
         for (const msg of messages) {
           if (
             !msg?.messageStubType ||
-            msg.messageStubType !== WAMessageStubType.GROUP_PARTICIPANT_LEAVE
+            msg.messageStubType !== baileysApi.WAMessageStubType.GROUP_PARTICIPANT_LEAVE
           ) continue;
 
           const groupJid = String(msg.key?.remoteJid || '');
