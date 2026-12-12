@@ -83,8 +83,7 @@ test('uses the curated Al-Hidayah entry instead of a generic or incomplete web s
     answerFromOfflineKnowledge: () => localAnswer,
     requiresFactualSourceEvidence: () => true,
     searchInternet: async () => {
-      state.searches += 1;
-      return [{ title: 'Weak generic result', snippet: 'Hanafi fiqh book' }];
+      throw new Error('Al-Hidayah overview should use the curated answer, not generic web search.');
     },
   });
   const answer = createAnswerEngine(context.dependencies);
