@@ -496,38 +496,12 @@ test('does not send an ordinary article request to the creative generator withou
   assert.equal(context.messages.length, 0);
 });
 
-test('generates a requested reply-based image and quotes the triggering WhatsApp message', async () => {
-  const imageBuffer = Buffer.from('test-generated-image');
-  const originalMessage = { key: { remoteJid: 'group@g.us', id: 'image-reply' } };
-  let imagePrompt = '';
-  const context = makeDependencies({
-    generateImage: async prompt => {
-      imagePrompt = prompt;
-      return { buffer: imageBuffer, mimeType: 'image/jpeg' };
-    },
-  });
-  const answer = createAnswerEngine(context.dependencies);
-  const handled = await answer(
-    {},
-    'group@g.us',
-    'sender@s.whatsapp.net',
-    'عکس: د همدې موضوع عکس جوړ کړه؟',
-    'member',
-    { message: originalMessage, quotedText: 'د پښتو الفبا د زده‌کړې لپاره ښوونیزه موضوع' },
-  );
-
-  assert.equal(handled, true);
-  assert.match(imagePrompt, /پښتو الفبا/);
-  assert.equal(context.deliveries[0].payload.image, imageBuffer);
-  assert.equal(context.deliveries[0].options.quoted, originalMessage);
-});
-
-test('explains when the optional Cloudflare image generator is not configured', async () => {
+test('clearly disables image generation even when an old generator is supplied', async () => {
+  let imageGeneratorCalled = false;
   const context = makeDependencies({
     generateImage: async () => {
-      const error = new Error('credentials missing');
-      error.code = 'IMAGE_PROVIDER_NOT_CONFIGURED';
-      throw error;
+      imageGeneratorCalled = true;
+      return { buffer: Buffer.from('should-not-be-generated'), mimeType: 'image/jpeg' };
     },
   });
   const answer = createAnswerEngine(context.dependencies);
@@ -540,9 +514,9 @@ test('explains when the optional Cloudflare image generator is not configured', 
   );
 
   assert.equal(handled, true);
-  assert.match(context.messages[0], /CLOUDFLARE_ACCOUNT_ID/);
+  assert.equal(imageGeneratorCalled, false);
+  assert.match(context.messages[0], /د عکس جوړولو ځانګړنه اوس نه کارول کېږي/);
 });
-
 
 test('routes Afghanistan weather questions directly to the live weather service', async () => {
   const context = makeDependencies({
