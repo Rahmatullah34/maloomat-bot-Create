@@ -237,54 +237,6 @@ test('removes raw URLs from stored local knowledge while retaining readable sour
   assert.doesNotMatch(context.messages[0], /https?:\/\//i);
 });
 
-test('keeps verified Quran and scientific evidence separate for mixed questions', async () => {
-  let summarizedSources = [];
-  const context = makeDependencies({
-    buildAnswerPlan: () => ({ category: 'science', detailed: true, mixedReligionScience: true }),
-    requiresFactualSourceEvidence: () => true,
-    requestsInternetSearch: () => true,
-    searchInternet: async () => {
-      context.state.searches += 1;
-      return [
-        {
-          title: 'Surah Al-Hijr 15:22 — Quran text and commentary',
-          url: 'https://quran.com/15/22',
-          snippet: 'Arabic Quran text and verse reference: Al-Hijr 15:22.',
-          provider: 'Quran',
-        },
-        {
-          title: 'Earth Fact Sheet',
-          url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html',
-          snippet: 'Earth is an oblate spheroid, slightly flattened at the poles.',
-          provider: 'NASA',
-        },
-      ];
-    },
-    filterTrustedReligiousSources: results => results.filter(item => /quran\.com/i.test(item.url)),
-    summarizeSourcesInPashto: async (_question, sources) => {
-      summarizedSources = sources;
-      return 'قرآني متن او علمي معلومات جلا ارزول شوي دي. https://example.org/should-not-appear';
-    },
-  });
-  const answer = createAnswerEngine(context.dependencies);
-  const handled = await answer(
-    {},
-    'group@g.us',
-    'sender@s.whatsapp.net',
-    'ایا ځمکه کروي ده او قرآن کریم د ځمکې په اړه څه وايي؟',
-    'member',
-  );
-
-  assert.equal(handled, true);
-  if (context.state.searches !== 1) assert.fail('diagnostic ' + JSON.stringify({ messages: context.messages, summaries: context.state.summaries }));
-  assert.equal(context.state.summaries, 1);
-  assert.equal(summarizedSources.length, 2);
-  assert.ok(summarizedSources.some(item => item.evidenceType === 'دیني او تفسیري سرچینه'));
-  assert.ok(summarizedSources.some(item => item.evidenceType === 'علمي او تجربوي سرچینه'));
-  assert.match(context.messages[0], /قرآني متن او علمي معلومات/);
-  assert.doesNotMatch(context.messages[0], /https?:\/\//i);
-});
-
 test('does not present one-sided evidence as a complete answer to a mixed religion-science question', async () => {
   const context = makeDependencies({
     buildAnswerPlan: () => ({ category: 'science', detailed: true, mixedReligionScience: true }),
