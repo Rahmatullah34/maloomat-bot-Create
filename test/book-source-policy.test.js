@@ -3,6 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const {
+  isAlHidayahOverviewQuestion,
   isTafsirYaseerAuthorshipQuestion,
   isTafsirYaseerAuthorSource,
   filterTafsirYaseerAuthorSources,
@@ -36,4 +37,12 @@ test('accepts only a source that mentions both the named work and attribution', 
   assert.equal(isTafsirYaseerAuthorSource(generic), false);
   assert.equal(isTafsirYaseerAuthorSource(authorOnly), false);
   assert.deepEqual(filterTafsirYaseerAuthorSources([generic, direct, authorOnly]), [direct]);
+});
+
+test('recognizes Pashto and English Al-Hidayah author/topic overview questions', () => {
+  assert.equal(isAlHidayahOverviewQuestion('الهدایه کتاب چا لیکی او کوم مسایل لری؟'), true);
+  assert.equal(isAlHidayahOverviewQuestion('د الهداية کتاب لیکوال څوک دی؟'), true);
+  assert.equal(isAlHidayahOverviewQuestion('Who wrote Al-Hidayah and what topics does it cover?'), true);
+  assert.equal(isAlHidayahOverviewQuestion('په الهدایه کې د نکاح د مهر حکم څه دی؟'), false);
+  assert.equal(isAlHidayahOverviewQuestion('د حنفي فقهې په اړه عمومي معلومات راکړه؟'), false);
 });

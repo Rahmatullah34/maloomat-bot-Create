@@ -13,10 +13,20 @@ const {
 } = require('../lib/local-knowledge');
 
 test('keeps the curated offline entries available as a stable fallback', () => {
-  assert.ok(OFFLINE_KNOWLEDGE.length >= 4);
+  assert.ok(OFFLINE_KNOWLEDGE.length >= 5);
   const answer = answerFromOfflineKnowledge('لمریز نظام کې څو سیارې دي؟');
   assert.match(answer || '', /۸ سیارې/);
   assert.match(answer || '', /science.nasa.gov/);
+});
+
+test('answers Al-Hidayah author and subject questions with a sourced Pashto overview', () => {
+  const answer = answerFromOfflineKnowledge('الهدایه کتاب چا لیکی او کوم مسایل لری؟');
+  assert.match(answer || '', /برهان‌الدین/);
+  assert.match(answer || '', /المرغیناني/);
+  assert.match(answer || '', /طهارت/);
+  assert.match(answer || '', /مالي معاملات/);
+  assert.match(answer || '', /Cambridge University Press/);
+  assert.match(answer || '', /turath\.io\/book\/11820/);
 });
 
 test('answers a crypto-definition question from the local entry without external search', () => {
