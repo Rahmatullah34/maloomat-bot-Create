@@ -26,8 +26,6 @@ test('reads only supported private settings from the server-side JSON file', () 
     FULL_MODERATION_EXEMPT_PHONE_NUMBERS: '15551230001,15551230002',
     ALLOWED_LINK_SENDERS: '15551234567,15557654321',
     PRIVATE_QA_ALLOWED_LIDS: '123456789012345@lid',
-    CLOUDFLARE_ACCOUNT_ID: 'test-account-id',
-    CLOUDFLARE_API_TOKEN: 'test-cloudflare-token',
     OPENROUTER_API_KEY: 'test-openrouter-token',
     OPENROUTER_MODEL: 'openai/gpt-6-luna',
     OPENROUTER_REASONING_EFFORT: 'medium',
@@ -43,8 +41,6 @@ test('reads only supported private settings from the server-side JSON file', () 
     ELEVENLABS_TTS_MODEL: 'eleven_v3',
     ENGLISH_COURSE_AUDIO_PAUSED: 'true',
     GROUP_REJOIN_APPROVER_PHONE: '0707285093',
-    AI_PROVIDER: 'cloudflare',
-    CLOUDFLARE_AI_TEXT_MODEL: '@cf/zai-org/glm-4.7-flash',
     UNRECOGNIZED_SETTING: 'must-not-be-loaded',
   }));
 
@@ -55,8 +51,6 @@ test('reads only supported private settings from the server-side JSON file', () 
       FULL_MODERATION_EXEMPT_PHONE_NUMBERS: '15551230001,15551230002',
       ALLOWED_LINK_SENDERS: '15551234567,15557654321',
       PRIVATE_QA_ALLOWED_LIDS: '123456789012345@lid',
-      CLOUDFLARE_ACCOUNT_ID: 'test-account-id',
-      CLOUDFLARE_API_TOKEN: 'test-cloudflare-token',
       OPENROUTER_API_KEY: 'test-openrouter-token',
       OPENROUTER_MODEL: 'openai/gpt-6-luna',
       OPENROUTER_REASONING_EFFORT: 'medium',
@@ -72,8 +66,6 @@ test('reads only supported private settings from the server-side JSON file', () 
       ELEVENLABS_TTS_MODEL: 'eleven_v3',
       ENGLISH_COURSE_AUDIO_PAUSED: 'true',
       GROUP_REJOIN_APPROVER_PHONE: '0707285093',
-      AI_PROVIDER: 'cloudflare',
-      CLOUDFLARE_AI_TEXT_MODEL: '@cf/zai-org/glm-4.7-flash',
     });
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
@@ -157,31 +149,6 @@ test('non-empty environment values override the private file and blank values fa
       }, dir).PRIVATE_QA_ALLOWED_NUMBERS,
       '15551234567'
     );
-  } finally {
-    fs.rmSync(dir, { recursive: true, force: true });
-  }
-});
-
-test('loads Cloudflare credentials from the private server file and lets environment values override them', () => {
-  const dir = makeConfigDirectory(JSON.stringify({
-    CLOUDFLARE_ACCOUNT_ID: 'private-account-id',
-    CLOUDFLARE_API_TOKEN: 'private-token',
-  }));
-
-  try {
-    const loaded = loadRuntimeEnvironment({
-      CLOUDFLARE_ACCOUNT_ID: '',
-      CLOUDFLARE_API_TOKEN: '',
-    }, dir);
-    assert.equal(loaded.CLOUDFLARE_ACCOUNT_ID, 'private-account-id');
-    assert.equal(loaded.CLOUDFLARE_API_TOKEN, 'private-token');
-
-    const overridden = loadRuntimeEnvironment({
-      CLOUDFLARE_ACCOUNT_ID: 'environment-account-id',
-      CLOUDFLARE_API_TOKEN: 'environment-token',
-    }, dir);
-    assert.equal(overridden.CLOUDFLARE_ACCOUNT_ID, 'environment-account-id');
-    assert.equal(overridden.CLOUDFLARE_API_TOKEN, 'environment-token');
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
