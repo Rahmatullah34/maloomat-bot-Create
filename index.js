@@ -138,7 +138,6 @@ const WARNING_MUTE_DURATION_MINUTES = runtimeConfig.warningMute.durationMinutes;
 const WARNING_MUTE_DURATION_MS = runtimeConfig.warningMute.durationMs;
 
 // د متني AI ټول خدمتونه یوازې د OpenRouter له لارې چلېږي.
-// د متني AI ټول خدمتونه یوازې د OpenRouter له لارې چلېږي.
 const activeAIConfigured = Boolean(readOpenRouterApiKey());
 const generateCreativeText = createOpenRouterCreativeGenerator({
   apiKey: readOpenRouterApiKey(),
