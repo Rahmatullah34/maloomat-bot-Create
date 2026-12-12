@@ -104,6 +104,7 @@ const ENABLE_PRIVATE_QA = runtimeConfig.features.privateQA;
 const ENABLE_INTERNET_SEARCH = runtimeConfig.features.internetSearch;
 const ENABLE_AI_SUMMARIZATION = runtimeConfig.features.aiSummarization;
 const ENABLE_LINK_MODERATION = runtimeConfig.features.linkModeration;
+const ENABLE_WELCOME_MESSAGE = runtimeConfig.features.welcomeMessage;
 const PRIVATE_QA_ALLOWED_NUMBERS = runtimeConfig.security.privateQaAllowedNumbers;
 const PRIVATE_QA_ALLOWED_LIDS = runtimeConfig.security.privateQaAllowedLids;
 const PRIVATE_QA_OWNER_CLAIM_CODE = runtimeConfig.security.privateQaOwnerClaimCode;
@@ -935,6 +936,8 @@ async function startBot() {
 
               console.log('✅ د ټاکل شوي مدیر یو ځل اجازه ومنل شوه؛ پخوانی غړی بېرته داخل شو.');
             }
+
+            if (!ENABLE_WELCOME_MESSAGE) continue;
 
             const number = String(participantJid).split('@')[0];
             await safeSend(socket, event.id, {
