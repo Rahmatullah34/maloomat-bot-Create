@@ -1,0 +1,2179 @@
+{
+  "course_name": "Maloomat AI – English Learning Class (Level 2: Elementary / A2)",
+  "language": "Pashto explanations with English examples",
+  "level": "Elementary / A2",
+  "timezone": "Asia/Kabul",
+  "daily_start": "20:00",
+  "duration_minutes": 30,
+  "days_per_week": 7,
+  "pronunciation_note": "پښتو لیکدود د تلفظ د لومړنۍ مرستې لپاره دی؛ غوره تلفظ لپاره غږیز درس واورئ.",
+  "lesson_timing": [
+    {
+      "minutes": 5,
+      "activity": "لغتونه او تلفظ"
+    },
+    {
+      "minutes": 10,
+      "activity": "ګرامر او مثالونه"
+    },
+    {
+      "minutes": 5,
+      "activity": "ورځنی مکالمه"
+    },
+    {
+      "minutes": 5,
+      "activity": "تمرین او پوښتنې"
+    },
+    {
+      "minutes": 5,
+      "activity": "کورنۍ دنده او لنډیز"
+    }
+  ],
+  "bot_commands": [
+    "درس — د نن ورځې درس",
+    "تمرین — د تمرین پوښتنې",
+    "ازموینه — د اونۍ یا وروستۍ ازموینه",
+    "نمرې — ستاسو تر اوسه ټولې نمرې او درجه",
+    "جدول — د ګروپ د غوره زده‌کوونکو جدول",
+    "تکرار — د مخکيني درس بیاکتنه",
+    "مرسته — د کمانډونو لېست",
+    "ځواب: <ستاسو ځواب> — د تمرین یا ازموینې ځواب ثبتول"
+  ],
+  "assessment": {
+    "daily": "ورځني تمرینونه د تمرین لپاره دي (هره سمه پوښتنه ۱ نمره).",
+    "weekly": "هره ۷مه، ۱۴مه، ۲۱مه او ۲۸مه ورځ اونیزه ازموینه (۱۰ پوښتنې، ۲۰ نمرې) او اتومات د ګروپ جدول اعلان.",
+    "final": "ورځ ۳۰ وروستۍ ازموینه (۱۶ پوښتنې، ۵۰ نمرې) او اتومات د وروستیو نمرو، درجې او جدول اعلان."
+  },
+  "moderation_and_safety": [
+    "په ګروپ کې درناوی او منظم چاپیریال ساتل.",
+    "د تمرین ځوابونه په ټاکلې بڼه ولېږئ: ځواب: ۱ <ځواب>",
+    "د نورو زده‌کوونکو تېروتنو ته په درناوي وګورئ.",
+    "په ازموینه کې د نقل پر ځای له خپلې هڅې کار واخلئ.",
+    "لیکنیزه پوښتنه د ښوونکي لخوا د کتلو لپاره خوندي کېږي."
+  ],
+  "lessons": [
+    {
+      "day": 1,
+      "week": 1,
+      "topic": "تېر ساده زمانه – منظم فعلونه (Past Simple: Regular Verbs)",
+      "goal": "زده‌کوونکی کولای شي د تېرې ورځې عادي کارونه د -ed په مرسته ووایي.",
+      "vocab": [
+        {
+          "word": "yesterday",
+          "pronunciation": "يېسټرډې",
+          "pashto": "پرون",
+          "example": "I worked yesterday."
+        },
+        {
+          "word": "last night",
+          "pronunciation": "لاسټ نايټ",
+          "pashto": "تېره شپه",
+          "example": "We watched a film last night."
+        },
+        {
+          "word": "finished",
+          "pronunciation": "فېنېشډ",
+          "pashto": "ختم کړ",
+          "example": "She finished her homework."
+        },
+        {
+          "word": "visited",
+          "pronunciation": "وېزېټېډ",
+          "pashto": "ليدنه وکړه",
+          "example": "They visited their uncle."
+        },
+        {
+          "word": "cleaned",
+          "pronunciation": "کلینډ",
+          "pashto": "پاک کړ",
+          "example": "He cleaned his room."
+        },
+        {
+          "word": "helped",
+          "pronunciation": "هېلپډ",
+          "pashto": "مرسته وکړه",
+          "example": "I helped my brother."
+        }
+      ],
+      "grammar": "د منظمو فعلونو تېر ساده زمانه د فعل پای ته د -ed په زیاتولو جوړېږي: work -> worked، play -> played، visit -> visited. که فعل په -e پای ته رسېږي یوازې -d زیاتېږي: live -> lived.",
+      "examples": [
+        "I studied English yesterday. — ما پرون انګلیسي ولوسته.",
+        "We played football last Friday. — موږ تېره جمعه فوټبال وکړ.",
+        "She cooked rice last night. — هغې تېره شپه وریجې پخې کړې."
+      ],
+      "dialogue": [
+        "A: What did you do yesterday? — تا پرون څه وکړل؟",
+        "B: I cleaned the house and visited my friend. — ما کور پاک کړ او د خپل ملګري لیدو ته لاړم."
+      ],
+      "exercises": [
+        {
+          "question": "د work تېر شکل ولیکئ.",
+          "answer": "worked"
+        },
+        {
+          "question": "د visit تېر شکل ولیکئ.",
+          "answer": "visited"
+        },
+        {
+          "question": "تش ځای ډک کړئ: I ___ (play) cricket yesterday.",
+          "answer": "played"
+        },
+        {
+          "question": "په انګلیسي وژباړئ: ما پرون انګلیسي ولوسته. (I / yesterday / English / studied)",
+          "answer": "I studied English yesterday."
+        }
+      ],
+      "homework": "د خپلې پرونۍ ورځې په اړه ۵ لنډې جملې د منظمو تېرو فعلونو سره ولیکئ."
+    },
+    {
+      "day": 2,
+      "week": 1,
+      "topic": "تېر ساده زمانه – نامنظم فعلونه (Past Simple: Irregular Verbs)",
+      "goal": "د عامو نامنظمو فعلونو تېر شکلونه (went, saw, ate, bought) په ورځنیو جملو کې وکارولای شي.",
+      "vocab": [
+        {
+          "word": "went",
+          "pronunciation": "وېنټ",
+          "pashto": "لاړ",
+          "example": "I went to the bazaar."
+        },
+        {
+          "word": "saw",
+          "pronunciation": "سا",
+          "pashto": "ولیدل",
+          "example": "We saw the teacher."
+        },
+        {
+          "word": "ate",
+          "pronunciation": "ایټ",
+          "pashto": "وخوړل",
+          "example": "He ate bread and tea."
+        },
+        {
+          "word": "bought",
+          "pronunciation": "باټ",
+          "pashto": "واخیستل",
+          "example": "She bought a new book."
+        },
+        {
+          "word": "drank",
+          "pronunciation": "ډرینک",
+          "pashto": "وڅښل",
+          "example": "I drank green tea."
+        },
+        {
+          "word": "had",
+          "pronunciation": "هېډ",
+          "pashto": "درلودل / وکړل",
+          "example": "They had a good time."
+        }
+      ],
+      "grammar": "نامنظم فعلونه -ed نه اخلي، بلکې خپل شکل بدلوي: go -> went، see -> saw، eat -> ate، buy -> bought، drink -> drank، have -> had، do -> did، make -> made.",
+      "examples": [
+        "I went to Kabul last week. — زه تېره اونۍ کابل ته لاړم.",
+        "She bought a notebook yesterday. — هغې پرون یوه کتابچه واخیسته.",
+        "We drank tea after dinner. — موږ له ماښامنۍ وروسته چای وڅښل."
+      ],
+      "dialogue": [
+        "A: Where did you go last weekend? — تېره اونۍ پای کې چېرته لاړې؟",
+        "B: I went to my village and saw my family. — زه خپل کلي ته لاړم او کورنۍ مې ولیده."
+      ],
+      "exercises": [
+        {
+          "question": "د go تېر شکل ولیکئ.",
+          "answer": "went"
+        },
+        {
+          "question": "د buy تېر شکل ولیکئ.",
+          "answer": "bought"
+        },
+        {
+          "question": "د see تېر شکل ولیکئ.",
+          "answer": "saw"
+        },
+        {
+          "question": "تش ځای ډک کړئ: He ___ (eat) lunch at 1 PM.",
+          "answer": "ate"
+        }
+      ],
+      "homework": "۵ نامنظم فعلونه یاد کړئ او د هر یوه لپاره یوه جمله ولیکئ."
+    },
+    {
+      "day": 3,
+      "week": 1,
+      "topic": "په تېر زمانه کې نفي او پوښتنه (Did / Didn't)",
+      "goal": "په تېر ساده زمانه کې د did او didn't په کارولو سره پوښتنې او نفي جملې جوړې کړي.",
+      "vocab": [
+        {
+          "word": "didn't",
+          "pronunciation": "ډېډنټ",
+          "pashto": "نه کړ",
+          "example": "I didn't go out."
+        },
+        {
+          "word": "did",
+          "pronunciation": "ډېډ",
+          "pashto": "آیا ... وکړ؟",
+          "example": "Did you call him?"
+        },
+        {
+          "word": "forgot",
+          "pronunciation": "فورګاټ",
+          "pashto": "هېر کړ",
+          "example": "I forgot my keys."
+        },
+        {
+          "word": "early",
+          "pronunciation": "ارلي",
+          "pashto": "وختي",
+          "example": "She woke up early."
+        },
+        {
+          "word": "late",
+          "pronunciation": "لېټ",
+          "pashto": "ناوخته",
+          "example": "He arrived late."
+        },
+        {
+          "word": "remember",
+          "pronunciation": "ریمېمبر",
+          "pashto": "یاد ساتل",
+          "example": "I didn't remember the name."
+        }
+      ],
+      "grammar": "د نفي لپاره didn't + اصلي فعل کارېږي: I didn't go (نه I didn't went). د پوښتنې لپاره Did + فاعل + اصلي فعل: Did you see him?",
+      "examples": [
+        "I didn't watch TV last night. — ما تېره شپه تلویزیون ونه لید.",
+        "Did you finish your work? — آیا تا خپل کار ختم کړ؟",
+        "Yes, I did. / No, I didn't. — هو، ومې کړ. / نه، ومې نه کړ."
+      ],
+      "dialogue": [
+        "A: Did you come to class yesterday? — آیا ته پرون ټولګي ته راغلې؟",
+        "B: No, I didn't. I felt sick. — نه، رانه غلم. زه ناروغ وم."
+      ],
+      "exercises": [
+        {
+          "question": "جمله نفي کړئ: I went home. (یوازې I didn't ___ home برخه ډکه کړئ)",
+          "answer": "go"
+        },
+        {
+          "question": "تش ځای ډک کړئ: ___ you eat breakfast?",
+          "answer": "Did"
+        },
+        {
+          "question": "سمه جمله غوره کړئ: She didn't (saw/see) the bus.",
+          "answer": "see"
+        },
+        {
+          "question": "لنډ منفي ځواب ولیکئ: No, I ___.",
+          "answer": "didn't"
+        }
+      ],
+      "homework": "درې پوښتنې له Did سره او درې نفي جملې له didn't سره ولیکئ."
+    },
+    {
+      "day": 4,
+      "week": 1,
+      "topic": "د وخت تېرې کلمې او د سفر بیان (Past Time Expressions)",
+      "goal": "د ago, last, yesterday په کارولو سره د پېښو وخت څرګند کړي.",
+      "vocab": [
+        {
+          "word": "ago",
+          "pronunciation": "اګو",
+          "pashto": "مخکې",
+          "example": "Two days ago."
+        },
+        {
+          "word": "last week",
+          "pronunciation": "لاسټ ویک",
+          "pashto": "تېره اونۍ",
+          "example": "I met him last week."
+        },
+        {
+          "word": "last year",
+          "pronunciation": "لاسټ يير",
+          "pashto": "تېر کال",
+          "example": "We moved here last year."
+        },
+        {
+          "word": "journey",
+          "pronunciation": "جرني",
+          "pashto": "سفر",
+          "example": "It was a long journey."
+        },
+        {
+          "word": "arrived",
+          "pronunciation": "ارایوډ",
+          "pashto": "ورسېد",
+          "example": "The bus arrived on time."
+        },
+        {
+          "word": "tired",
+          "pronunciation": "ټایرډ",
+          "pashto": "ستړی",
+          "example": "I felt very tired."
+        }
+      ],
+      "grammar": "yesterday = پرون، last + week/month/year/Monday = تېر، موده + ago = دومره وخت مخکې (لکه: three hours ago, two years ago).",
+      "examples": [
+        "I started learning English a month ago. — ما یوه میاشت مخکې انګلیسي پیل کړه.",
+        "Last month we took a short trip. — تېره میاشت مو لنډ سفر وکړ.",
+        "The bus arrived two hours ago. — بس دوه ساعته مخکې ورسېد."
+      ],
+      "dialogue": [
+        "A: When did you buy this phone? — دا موبایل دې کله واخیست؟",
+        "B: I bought it six months ago. — شپږ میاشتې مخکې مې واخیست."
+      ],
+      "exercises": [
+        {
+          "question": "تش ځای ډک کړئ: I visited Herat two years ___.",
+          "answer": "ago"
+        },
+        {
+          "question": "تش ځای ډک کړئ: ___ week we had an exam.",
+          "answer": "Last"
+        },
+        {
+          "question": "په انګلیسي: درې ورځې مخکې",
+          "answer": "three days ago"
+        },
+        {
+          "question": "په انګلیسي: تېره میاشت",
+          "answer": "last month"
+        }
+      ],
+      "homework": "د خپل یو لنډ سفر کیسه په ۴ جملو کې ولیکئ."
+    },
+    {
+      "day": 5,
+      "week": 1,
+      "topic": "وړتیا او اجازه په تېر وخت کې (Could / Couldn't)",
+      "goal": "د could او couldn't په مرسته د تېر وخت وړتیا او مؤدبانه غوښتنه بیان کړي.",
+      "vocab": [
+        {
+          "word": "could",
+          "pronunciation": "کوډ",
+          "pashto": "کولای شول",
+          "example": "I could swim at ten."
+        },
+        {
+          "word": "couldn't",
+          "pronunciation": "کوډنټ",
+          "pashto": "نه شول کولای",
+          "example": "He couldn't sleep."
+        },
+        {
+          "word": "drive",
+          "pronunciation": "ډرایو",
+          "pashto": "موټر چلول",
+          "example": "She can drive now."
+        },
+        {
+          "word": "speak",
+          "pronunciation": "سپیک",
+          "pashto": "خبرې کول",
+          "example": "They could speak English."
+        },
+        {
+          "word": "open",
+          "pronunciation": "اوپن",
+          "pashto": "پرانیستل",
+          "example": "Could you open the door?"
+        },
+        {
+          "word": "repeat",
+          "pronunciation": "ریپیټ",
+          "pashto": "تکرارول",
+          "example": "Could you repeat that?"
+        }
+      ],
+      "grammar": "could د can تېر شکل دی او د ټولو فاعلونو لپاره یو شان کارېږي. د مؤدبانه غوښتنې لپاره: Could you help me? (آیا مرسته کولای شئ؟)",
+      "examples": [
+        "When I was young, I could run fast. — کله چې ځوان وم، تېز منډې وهلی شوای.",
+        "I couldn't come because of the rain. — د باران له امله رانه شوای راتللای.",
+        "Could you speak slowly, please? — مهرباني وکړئ ورو خبرې وکړئ؟"
+      ],
+      "dialogue": [
+        "A: Could you hear the teacher? — د ښوونکي غږ دې اورېده؟",
+        "B: No, I couldn't. The room was noisy. — نه، خونه ډېره شورماشور وه."
+      ],
+      "exercises": [
+        {
+          "question": "تش ځای ډک کړئ: I ___ swim when I was five, but now I can.",
+          "answer": "couldn't"
+        },
+        {
+          "question": "مؤدبانه غوښتنه پوره کړئ: ___ you repeat the word, please?",
+          "answer": "Could"
+        },
+        {
+          "question": "د can تېر شکل څه دی؟",
+          "answer": "could"
+        },
+        {
+          "question": "نفي شکل یې ولیکئ: could not لنډیز",
+          "answer": "couldn't"
+        }
+      ],
+      "homework": "دوه جملې له could سره، دوه له couldn't سره او یوه مؤدبانه غوښتنه ولیکئ."
+    },
+    {
+      "day": 6,
+      "week": 1,
+      "topic": "د لومړۍ اونۍ بیاکتنه او لنډه کیسه (Week 1 Review & Storytelling)",
+      "goal": "د تېر ساده زمانې ټولې برخې (منظم، نامنظم، did/didn't، ago/last) سره وتړي.",
+      "vocab": [
+        {
+          "word": "first",
+          "pronunciation": "فرسټ",
+          "pashto": "لومړی",
+          "example": "First, I woke up early."
+        },
+        {
+          "word": "then",
+          "pronunciation": "دېن",
+          "pashto": "بیا",
+          "example": "Then, I ate breakfast."
+        },
+        {
+          "word": "after that",
+          "pronunciation": "افټر دېټ",
+          "pashto": "له هغه وروسته",
+          "example": "After that, I went to work."
+        },
+        {
+          "word": "finally",
+          "pronunciation": "فاینلي",
+          "pashto": "په پای کې",
+          "example": "Finally, I went to bed."
+        },
+        {
+          "word": "fun",
+          "pronunciation": "فن",
+          "pashto": "خوندور",
+          "example": "It was a fun day."
+        },
+        {
+          "word": "weekend",
+          "pronunciation": "ویک‌انډ",
+          "pashto": "د اونۍ پای",
+          "example": "I relaxed on the weekend."
+        }
+      ],
+      "grammar": "د کیسې ترتیب لپاره د تړلو کلمو کارول: First (لومړی) -> Then (بیا) -> After that (له هغه وروسته) -> Finally (په پای کې).",
+      "examples": [
+        "First, I arrived at the station. Then, I bought a ticket. — لومړی تمځای ته ورسېدم. بیا مې ټکټ واخیست.",
+        "Finally, I got home at 7 PM. — په پای کې ماښام اووه بجې کور ته ورسېدم."
+      ],
+      "dialogue": [
+        "A: How was your weekend? — د اونۍ پای دې څنګه و؟",
+        "B: It was great! First I rested, then I met my cousins. — ډېر ښه و! لومړی مې ارام وکړ، بیا مې د تره زامن ولیدل."
+      ],
+      "exercises": [
+        {
+          "question": "د تړلو کلمې معنا: finally",
+          "answer": "په پای کې"
+        },
+        {
+          "question": "د eat تېر شکل ولیکئ.",
+          "answer": "ate"
+        },
+        {
+          "question": "تش ځای ډک کړئ: She didn't ___ (finish) her dinner.",
+          "answer": "finish"
+        },
+        {
+          "question": "تش ځای ډک کړئ: We met five days ___.",
+          "answer": "ago"
+        }
+      ],
+      "homework": "د لومړۍ اونۍ لغتونه بیا وګورئ او ځان د سبا ازموینې ته تیار کړئ."
+    },
+    {
+      "day": 7,
+      "week": 1,
+      "quiz": true,
+      "topic": "د لومړۍ اونۍ ازموینه (Week 1 Quiz)",
+      "goal": "د تېر ساده زمانې، نامنظمو فعلونو، did/didn't او could ارزونه (۱۰ پوښتنې، ۲۰ نمرې).",
+      "vocab": [],
+      "grammar": "په دې ازموینه کې هره سمه پوښتنه ۲ نمرې لري (ټولې ۲۰ نمرې). ځوابونه په بڼه ولیکئ: ځواب: ۱ <ستاسو ځواب>",
+      "examples": [],
+      "dialogue": [],
+      "exercises": [
+        {
+          "question": "د work تېر ساده شکل ولیکئ.",
+          "answer": "worked"
+        },
+        {
+          "question": "د go تېر ساده شکل ولیکئ.",
+          "answer": "went"
+        },
+        {
+          "question": "د see تېر ساده شکل ولیکئ.",
+          "answer": "saw"
+        },
+        {
+          "question": "د buy تېر ساده شکل ولیکئ.",
+          "answer": "bought"
+        },
+        {
+          "question": "تش ځای ډک کړئ: I didn't ___ (go) to school yesterday.",
+          "answer": "go"
+        },
+        {
+          "question": "تش ځای ډک کړئ: ___ you see the message?",
+          "answer": "Did"
+        },
+        {
+          "question": "تش ځای ډک کړئ: He arrived two hours ___.",
+          "answer": "ago"
+        },
+        {
+          "question": "تش ځای ډک کړئ: ___ week I visited my uncle.",
+          "answer": "Last"
+        },
+        {
+          "question": "تش ځای ډک کړئ: ___ you help me, please? (مؤدبانه غوښتنه)",
+          "answer": "Could"
+        },
+        {
+          "question": "د drink تېر ساده شکل ولیکئ.",
+          "answer": "drank"
+        }
+      ],
+      "homework": "تېروتنې مو سمې کړئ او د ۲مې اونۍ لپاره چمتو شئ."
+    },
+    {
+      "day": 8,
+      "week": 2,
+      "topic": "د راتلونکي پلانونه (be going to)",
+      "goal": "د خپلو نږدې راتلونکو پلانونو بیان د am/is/are + going to سره.",
+      "vocab": [
+        {
+          "word": "plan",
+          "pronunciation": "پلېن",
+          "pashto": "پلان",
+          "example": "What is your plan?"
+        },
+        {
+          "word": "tomorrow",
+          "pronunciation": "ټومارو",
+          "pashto": "سبا",
+          "example": "I am going to study tomorrow."
+        },
+        {
+          "word": "next week",
+          "pronunciation": "نېکسټ ویک",
+          "pashto": "راتلونکې اونۍ",
+          "example": "We are going to travel next week."
+        },
+        {
+          "word": "tonight",
+          "pronunciation": "ټونایټ",
+          "pashto": "نن شپه",
+          "example": "She is going to cook tonight."
+        },
+        {
+          "word": "practice",
+          "pronunciation": "پریکټس",
+          "pashto": "تمرین کول",
+          "example": "I'm going to practice speaking."
+        },
+        {
+          "word": "soon",
+          "pronunciation": "سون",
+          "pashto": "ژر",
+          "example": "It is going to start soon."
+        }
+      ],
+      "grammar": "جوړښت: Subject + am/is/are + going to + اصلي فعل. لکه: I am going to learn. He is going to travel. Are you going to come?",
+      "examples": [
+        "I am going to visit my parents on Friday. — زه جمعه ورځ خپل مور او پلار ته ځم.",
+        "She is going to buy a new laptop. — هغه به نوی لپټاپ واخلي.",
+        "We aren't going to stay late. — موږ به ناوخته پاتې نشو."
+      ],
+      "dialogue": [
+        "A: What are you going to do tonight? — نن شپه څه کوې؟",
+        "B: I am going to read a book and sleep early. — کتاب به ولولم او وختي به ویده شم."
+      ],
+      "exercises": [
+        {
+          "question": "تش ځای ډک کړئ: I ___ going to study tonight.",
+          "answer": "am"
+        },
+        {
+          "question": "تش ځای ډک کړئ: She ___ going to visit her aunt.",
+          "answer": "is"
+        },
+        {
+          "question": "تش ځای ډک کړئ: They ___ going to play football.",
+          "answer": "are"
+        },
+        {
+          "question": "ترجمة: سبا به انګلیسي تمرین کړم. (I am going to ___ English tomorrow.)",
+          "answer": "practice"
+        }
+      ],
+      "homework": "د راتلونکې اونۍ په اړه خپل ۴ پلانونه له going to سره ولیکئ."
+    },
+    {
+      "day": 9,
+      "week": 2,
+      "topic": "وړاندوینه او سمدستي پرېکړې (Will / Won't)",
+      "goal": "د will او won't کارول د سمدستي پرېکړې، وعدې او وړاندوینې لپاره.",
+      "vocab": [
+        {
+          "word": "will",
+          "pronunciation": "وېل",
+          "pashto": "به",
+          "example": "I will call you."
+        },
+        {
+          "word": "won't",
+          "pronunciation": "وونټ",
+          "pashto": "به نه",
+          "example": "He won't be late."
+        },
+        {
+          "word": "probably",
+          "pronunciation": "پراببلي",
+          "pashto": "احتمالاً",
+          "example": "It will probably rain."
+        },
+        {
+          "word": "promise",
+          "pronunciation": "پرامس",
+          "pashto": "وعده",
+          "example": "I promise I will help."
+        },
+        {
+          "word": "later",
+          "pronunciation": "لېټر",
+          "pashto": "وروسته",
+          "example": "I will send it later."
+        },
+        {
+          "word": "sure",
+          "pronunciation": "شور",
+          "pashto": "ډاډه",
+          "example": "Sure, I'll do it."
+        }
+      ],
+      "grammar": "will + اصلي فعل د ټولو فاعلونو لپاره یو شان دی. منفي: will not -> won't. پوښتنه: Will you come?",
+      "examples": [
+        "I'll answer the phone. — زه به ټیلیفون ځواب کړم.",
+        "I think it will rain tomorrow. — فکر کوم سبا به باران وشي.",
+        "Don't worry, I won't forget. — اندېښنه مه کوه، هېر به مې نه شي."
+      ],
+      "dialogue": [
+        "A: This bag is heavy! — دا کڅوړه درنه ده!",
+        "B: I'll carry it for you. — زه به یې درته پورته کړم."
+      ],
+      "exercises": [
+        {
+          "question": "د will not لنډیز ولیکئ.",
+          "answer": "won't"
+        },
+        {
+          "question": "تش ځای ډک کړئ: Don't worry, I ___ help you.",
+          "answer": "will"
+        },
+        {
+          "question": "تش ځای ډک کړئ: ___ it rain tomorrow?",
+          "answer": "Will"
+        },
+        {
+          "question": "معنا: probably",
+          "answer": "احتمالاً"
+        }
+      ],
+      "homework": "دوه وعدې، یوه سمدستي پرېکړه او یوه وړاندوینه له will/won't سره ولیکئ."
+    },
+    {
+      "day": 10,
+      "week": 2,
+      "topic": "مقایسه کوونکي صفتونه (Comparatives: -er / more)",
+      "goal": "د دوو شیانو یا ځایونو ترمنځ پرتله کول د taller, bigger, more expensive په کارولو سره.",
+      "vocab": [
+        {
+          "word": "bigger",
+          "pronunciation": "بېګر",
+          "pashto": "لوی‌تر",
+          "example": "Kabul is bigger than Zabul."
+        },
+        {
+          "word": "cheaper",
+          "pronunciation": "چیپر",
+          "pashto": "ارزان‌تر",
+          "example": "This pen is cheaper."
+        },
+        {
+          "word": "faster",
+          "pronunciation": "فاسټر",
+          "pashto": "تېزتر",
+          "example": "A train is faster than a bus."
+        },
+        {
+          "word": "more expensive",
+          "pronunciation": "مور اېکسپېنسېو",
+          "pashto": "ګران‌تر",
+          "example": "Gold is more expensive than silver."
+        },
+        {
+          "word": "better",
+          "pronunciation": "بېټر",
+          "pashto": "غوره",
+          "example": "Today is better than yesterday."
+        },
+        {
+          "word": "worse",
+          "pronunciation": "ورس",
+          "pashto": "خراب‌تر",
+          "example": "The weather is worse today."
+        }
+      ],
+      "grammar": "لنډ صفتونه: صفت + -er + than (fast -> faster than). اوږد صفتونه: more + صفت + than (expensive -> more expensive than). استثنا: good -> better، bad -> worse.",
+      "examples": [
+        "My brother is taller than me. — زما ورور له ما لوړ دی.",
+        "This phone is more expensive than that one. — دا موبایل تر هغه ګران دی.",
+        "Tea is better than cola. — چای تر کولا غوره دی."
+      ],
+      "dialogue": [
+        "A: Which city is hotter, Kandahar or Kabul? — کوم ښار ګرم دی، کندهار که کابل؟",
+        "B: Kandahar is hotter than Kabul. — کندهار تر کابل ګرم دی."
+      ],
+      "exercises": [
+        {
+          "question": "د big مقایسه کوونکی شکل ولیکئ.",
+          "answer": "bigger"
+        },
+        {
+          "question": "د good مقایسه کوونکی شکل ولیکئ.",
+          "answer": "better"
+        },
+        {
+          "question": "د bad مقایسه کوونکی شکل ولیکئ.",
+          "answer": "worse"
+        },
+        {
+          "question": "تش ځای ډک کړئ: A car is ___ (fast) than a bicycle.",
+          "answer": "faster"
+        }
+      ],
+      "homework": "د خپل ښار دوه ځایونه یا دوه شیان په ۴ جملو کې پرتله کړئ."
+    },
+    {
+      "day": 11,
+      "week": 2,
+      "topic": "تر ټولو لوړه درجه (Superlatives: the -est / the most)",
+      "goal": "په یوه ډله کې تر ټولو لوړ یا غوره شی د the biggest او the most important په مرسته وښيي.",
+      "vocab": [
+        {
+          "word": "the biggest",
+          "pronunciation": "دې بېګېسټ",
+          "pashto": "تر ټولو لوی",
+          "example": "That is the biggest shop."
+        },
+        {
+          "word": "the best",
+          "pronunciation": "دې بېسټ",
+          "pashto": "تر ټولو غوره",
+          "example": "You are the best teacher."
+        },
+        {
+          "word": "the worst",
+          "pronunciation": "دې ورسټ",
+          "pashto": "تر ټولو خراب",
+          "example": "That was the worst day."
+        },
+        {
+          "word": "the tallest",
+          "pronunciation": "دې ټالېسټ",
+          "pashto": "تر ټولو لوړ",
+          "example": "It is the tallest mountain."
+        },
+        {
+          "word": "the most useful",
+          "pronunciation": "دې موسټ یوسفول",
+          "pashto": "تر ټولو ګټور",
+          "example": "English is the most useful skill."
+        },
+        {
+          "word": "the oldest",
+          "pronunciation": "دې اولډېسټ",
+          "pashto": "تر ټولو زوړ",
+          "example": "He is the oldest man here."
+        }
+      ],
+      "grammar": "لنډ صفتونه: the + صفت + -est. اوږد صفتونه: the most + صفت. استثنا: good -> the best، bad -> the worst.",
+      "examples": [
+        "This is the easiest lesson in the book. — دا د کتاب تر ټولو اسان درس دی.",
+        "She is the most careful student. — هغه تر ټولو محتاطه زده‌کوونکې ده."
+      ],
+      "dialogue": [
+        "A: What is the best season in Afghanistan? — په افغانستان کې تر ټولو ښه موسم کوم دی؟",
+        "B: I think spring is the best season. — زما په نظر پسرلی تر ټولو ښه موسم دی."
+      ],
+      "exercises": [
+        {
+          "question": "د tall تر ټولو لوړه درجه (له the سره) ولیکئ.",
+          "answer": "the tallest"
+        },
+        {
+          "question": "د good تر ټولو لوړه درجه ولیکئ.",
+          "answer": "the best"
+        },
+        {
+          "question": "د easy تر ټولو لوړه درجه ولیکئ.",
+          "answer": "the easiest"
+        },
+        {
+          "question": "تش ځای ډک کړئ: It is the ___ important rule.",
+          "answer": "most"
+        }
+      ],
+      "homework": "د خپلې کورنۍ یا ښار په اړه ۴ جملې له superlatives سره ولیکئ."
+    },
+    {
+      "day": 12,
+      "week": 2,
+      "topic": "وړاندیزونه او بلنې (Let's / Would you like / Shall we)",
+      "goal": "په مؤدبانه ډول ملګرو ته وړاندیز او بلنه ورکول او ځواب ورکول.",
+      "vocab": [
+        {
+          "word": "Let's",
+          "pronunciation": "لېټس",
+          "pashto": "راځئ چې",
+          "example": "Let's study together."
+        },
+        {
+          "word": "Would you like",
+          "pronunciation": "وډ یو لایک",
+          "pashto": "آیا غواړئ",
+          "example": "Would you like some tea?"
+        },
+        {
+          "word": "Shall we",
+          "pronunciation": "شېل وي",
+          "pashto": "آیا ... وکړو؟",
+          "example": "Shall we go now?"
+        },
+        {
+          "word": "Sounds good",
+          "pronunciation": "ساونډز ګوډ",
+          "pashto": "ښه نظر دی",
+          "example": "That sounds good!"
+        },
+        {
+          "word": "I'd love to",
+          "pronunciation": "آیډ لو ټو",
+          "pashto": "ډېر به خوشحال شم",
+          "example": "I'd love to join."
+        },
+        {
+          "word": "Sorry, I'm busy",
+          "pronunciation": "ساري آیم بېزي",
+          "pashto": "بښنه غواړم، مصروف یم",
+          "example": "Sorry, I'm busy today."
+        }
+      ],
+      "grammar": "Let's + فعل = راځئ چې... / Shall we + فعل؟ = آیا موږ...؟ / Would you like + اسم یا to + فعل؟",
+      "examples": [
+        "Let's take a five-minute break. — راځئ پنځه دقیقې دمه وکړو.",
+        "Would you like to drink coffee? — آیا غواړئ کافي وڅښئ؟"
+      ],
+      "dialogue": [
+        "A: Shall we meet at 5 PM? — آیا مازدیګر پنځه بجې سره ووینو؟",
+        "B: Sounds good! See you then. — ښه نظر دی! بیا به سره ووینو."
+      ],
+      "exercises": [
+        {
+          "question": "تش ځای ډک کړئ: ___ go to the park! (راځئ چې)",
+          "answer": "Let's"
+        },
+        {
+          "question": "تش ځای ډک کړئ: ___ you like some tea?",
+          "answer": "Would"
+        },
+        {
+          "question": "تش ځای ډک کړئ: ___ we start the lesson?",
+          "answer": "Shall"
+        },
+        {
+          "question": "د منلو لنډ ځواب: That ___ good!",
+          "answer": "sounds"
+        }
+      ],
+      "homework": "دوه بلنې، یو قبول او یو مؤدبانه رد ولیکئ."
+    },
+    {
+      "day": 13,
+      "week": 2,
+      "topic": "د دویمې اونۍ بیاکتنه (Week 2 Review)",
+      "goal": "د راتلونکي زمانې (going to / will) او پرتلنې (-er / -est) بیاکتنه.",
+      "vocab": [
+        {
+          "word": "decision",
+          "pronunciation": "ډېسیژن",
+          "pashto": "پرېکړه",
+          "example": "That is a good decision."
+        },
+        {
+          "word": "weather",
+          "pronunciation": "وېدر",
+          "pashto": "هوا",
+          "example": "The weather will be sunny."
+        },
+        {
+          "word": "sunny",
+          "pronunciation": "سني",
+          "pashto": "لمریز",
+          "example": "Tomorrow will be sunny."
+        },
+        {
+          "word": "cloudy",
+          "pronunciation": "کلاوډي",
+          "pashto": "ورېځ",
+          "example": "It is cloudy today."
+        },
+        {
+          "word": "cold",
+          "pronunciation": "کولډ",
+          "pashto": "یخ",
+          "example": "Winter is colder than summer."
+        },
+        {
+          "word": "warm",
+          "pronunciation": "وارم",
+          "pashto": "ګرم/معتدل",
+          "example": "Spring is warm."
+        }
+      ],
+      "grammar": "که له مخکې پلان وي -> going to. که سمدستي پرېکړه یا وړاندوینه وي -> will.",
+      "examples": [
+        "I'm going to study medicine next year. — راتلونکی کال به طب ولولم (پلان).",
+        "I forgot my pen! Oh, I'll lend you mine. — قلم مې هېر شو! زما به درکړم (سمدستي)."
+      ],
+      "dialogue": [
+        "A: Is summer hotter than spring? — آیا اوړی تر پسرلي ګرم دی؟",
+        "B: Yes, summer is the hottest season. — هو، اوړی تر ټولو ګرم موسم دی."
+      ],
+      "exercises": [
+        {
+          "question": "تش ځای ډک کړئ: Summer is ___ (hot) than winter.",
+          "answer": "hotter"
+        },
+        {
+          "question": "د bad تر ټولو خرابه درجه",
+          "answer": "the worst"
+        },
+        {
+          "question": "تش ځای ډک کړئ: She ___ going to call me later.",
+          "answer": "is"
+        },
+        {
+          "question": "د will not لنډ شکل",
+          "answer": "won't"
+        }
+      ],
+      "homework": "د ۲مې اونۍ ټول لغتونه او قاعدې بیا وګورئ."
+    },
+    {
+      "day": 14,
+      "week": 2,
+      "quiz": true,
+      "topic": "د دویمې اونۍ ازموینه (Week 2 Quiz)",
+      "goal": "د going to, will, comparatives او superlatives ارزونه (۱۰ پوښتنې، ۲۰ نمرې).",
+      "vocab": [],
+      "grammar": "هره سمه پوښتنه ۲ نمرې لري (ټولې ۲۰ نمرې).",
+      "examples": [],
+      "dialogue": [],
+      "exercises": [
+        {
+          "question": "تش ځای ډک کړئ: I ___ going to learn A2 English.",
+          "answer": "am"
+        },
+        {
+          "question": "تش ځای ډک کړئ: They ___ going to visit us tomorrow.",
+          "answer": "are"
+        },
+        {
+          "question": "د will not لنډیز ولیکئ.",
+          "answer": "won't"
+        },
+        {
+          "question": "د fast مقایسه کوونکی شکل ولیکئ.",
+          "answer": "faster"
+        },
+        {
+          "question": "د good مقایسه کوونکی شکل ولیکئ.",
+          "answer": "better"
+        },
+        {
+          "question": "د big مقایسه کوونکی شکل ولیکئ.",
+          "answer": "bigger"
+        },
+        {
+          "question": "د tall تر ټولو لوړه درجه (له the سره).",
+          "answer": "the tallest"
+        },
+        {
+          "question": "د good تر ټولو غوره درجه (له the سره).",
+          "answer": "the best"
+        },
+        {
+          "question": "تش ځای ډک کړئ: ___ we start now? (وړاندیز)",
+          "answer": "Shall"
+        },
+        {
+          "question": "تش ځای ډک کړئ: ___ you like some coffee?",
+          "answer": "Would"
+        }
+      ],
+      "homework": "په خپلو تېروتنو تمرین وکړئ."
+    },
+    {
+      "day": 15,
+      "week": 3,
+      "topic": "اوسمهاله جاري زمانه (Present Continuous)",
+      "goal": "د هغو کارونو بیان چې همدا اوس روان دي (am/is/are + verb-ing).",
+      "vocab": [
+        {
+          "word": "right now",
+          "pronunciation": "رایټ ناو",
+          "pashto": "همدا اوس",
+          "example": "I am reading right now."
+        },
+        {
+          "word": "at the moment",
+          "pronunciation": "اېټ دې مومنټ",
+          "pashto": "په دې شیبه کې",
+          "example": "She is working at the moment."
+        },
+        {
+          "word": "waiting",
+          "pronunciation": "وېټنګ",
+          "pashto": "انتظار کوي",
+          "example": "We are waiting for the bus."
+        },
+        {
+          "word": "listening",
+          "pronunciation": "لېسننګ",
+          "pashto": "غوږ نیسي",
+          "example": "He is listening to the audio."
+        },
+        {
+          "word": "writing",
+          "pronunciation": "رایټنګ",
+          "pashto": "لیکي",
+          "example": "They are writing notes."
+        },
+        {
+          "word": "learning",
+          "pronunciation": "لرننګ",
+          "pashto": "زده کوي",
+          "example": "We are learning English."
+        }
+      ],
+      "grammar": "جوړښت: am/is/are + verb-ing. لکه: I am reading. She is writing (e حذفېږي). They are sitting (t غبرګېږي).",
+      "examples": [
+        "Look! It is raining outside. — وګورئ! بهر باران ورېږي.",
+        "I'm studying in my room right now. — زه همدا اوس په خپله خونه کې درس لولم."
+      ],
+      "dialogue": [
+        "A: What are you doing? — څه کوې؟",
+        "B: I'm making tea. Do you want some? — چای پخوم. غواړې یې؟"
+      ],
+      "exercises": [
+        {
+          "question": "د write د -ing شکل ولیکئ.",
+          "answer": "writing"
+        },
+        {
+          "question": "د run د -ing شکل ولیکئ.",
+          "answer": "running"
+        },
+        {
+          "question": "تش ځای ډک کړئ: She ___ (listen) to the lesson right now.",
+          "answer": "is listening"
+        },
+        {
+          "question": "تش ځای ډک کړئ: We ___ waiting for you.",
+          "answer": "are"
+        }
+      ],
+      "homework": "د خپل شاوخوا خلک همدا اوس څه کوي؟ ۴ جملې ولیکئ."
+    },
+    {
+      "day": 16,
+      "week": 3,
+      "topic": "اړتیا او مشوره (Must / Have to / Should)",
+      "goal": "د اصولو، اړتیا او نصیحت لپاره د must, have to او should توپیر پوهېدل.",
+      "vocab": [
+        {
+          "word": "should",
+          "pronunciation": "شوډ",
+          "pashto": "باید (مشوره)",
+          "example": "You should rest."
+        },
+        {
+          "word": "shouldn't",
+          "pronunciation": "شوډنټ",
+          "pashto": "نه باید",
+          "example": "You shouldn't smoke."
+        },
+        {
+          "word": "must",
+          "pronunciation": "مسټ",
+          "pashto": "حتمي باید",
+          "example": "You must stop at red light."
+        },
+        {
+          "word": "have to",
+          "pronunciation": "هېو ټو",
+          "pashto": "مجبور/اړ دی",
+          "example": "I have to go to work."
+        },
+        {
+          "word": "advice",
+          "pronunciation": "اډوایس",
+          "pashto": "مشوره",
+          "example": "Thanks for your advice."
+        },
+        {
+          "word": "important",
+          "pronunciation": "امپورټنټ",
+          "pashto": "مهم",
+          "example": "Sleep is important."
+        }
+      ],
+      "grammar": "should = دوستانه مشوره. must / have to = کلک قانون یا اړتیا. don't have to = اړتیا نه شته.",
+      "examples": [
+        "You should drink more water. — ته باید ډېرې اوبه وڅښې (مشوره).",
+        "Students must arrive on time. — زده‌کوونکي باید پر وخت راشي (قانون)."
+      ],
+      "dialogue": [
+        "A: I have a headache. — سر مې درد کوي.",
+        "B: You should take a rest and drink water. — ته باید استراحت وکړې او اوبه وڅښې."
+      ],
+      "exercises": [
+        {
+          "question": "د مشورې لپاره سمه کلمه: You ___ study every day.",
+          "answer": "should"
+        },
+        {
+          "question": "د منفي مشورې لنډیز: should not",
+          "answer": "shouldn't"
+        },
+        {
+          "question": "تش ځای ډک کړئ: He ___ to work on Saturdays.",
+          "answer": "has"
+        },
+        {
+          "question": "معنا: advice",
+          "answer": "مشوره"
+        }
+      ],
+      "homework": "یو نوي انګلیسي زده‌کوونکي ته ۴ مشورې له should/shouldn't سره ولیکئ."
+    },
+    {
+      "day": 17,
+      "week": 3,
+      "topic": "شمېرېدونکي او نه‌شمېرېدونکي نومونه (Some / Any / Much / Many)",
+      "goal": "په پیرودلو او خواړو کې د some, any, much, many سم کارول.",
+      "vocab": [
+        {
+          "word": "some",
+          "pronunciation": "سم",
+          "pashto": "لږ / څو",
+          "example": "I have some apples."
+        },
+        {
+          "word": "any",
+          "pronunciation": "اني",
+          "pashto": "کوم / هېڅ",
+          "example": "Do you have any sugar?"
+        },
+        {
+          "word": "many",
+          "pronunciation": "مېني",
+          "pashto": "ډېر (شمېرېدونکي)",
+          "example": "How many books?"
+        },
+        {
+          "word": "much",
+          "pronunciation": "مچ",
+          "pashto": "ډېر (نه‌شمېرېدونکي)",
+          "example": "How much water?"
+        },
+        {
+          "word": "a lot of",
+          "pronunciation": "ا لاټ اف",
+          "pashto": "ډېر (د دواړو لپاره)",
+          "example": "We have a lot of time."
+        },
+        {
+          "word": "sugar",
+          "pronunciation": "شوګر",
+          "pashto": "بوره",
+          "example": "I don't take much sugar."
+        }
+      ],
+      "grammar": "some په مثبتو جملو کې؛ any په نفي او پوښتنو کې. many د شمېرېدونکو (books, apples) لپاره او much د نه‌شمېرېدونکو (water, rice, money) لپاره.",
+      "examples": [
+        "There isn't any milk in the fridge. — په یخچال کې هېڅ شیدې نشته.",
+        "How many sisters do you have? — څو خویندې لرې؟",
+        "How much is this shirt? — دا کمیس په څو دی؟"
+      ],
+      "dialogue": [
+        "A: Do we have any bread? — آیا ډوډۍ لرو؟",
+        "B: Yes, we have some, but not much. — هو، لږ لرو خو ډېره نه ده."
+      ],
+      "exercises": [
+        {
+          "question": "تش ځای ډک کړئ: How ___ apples do you want?",
+          "answer": "many"
+        },
+        {
+          "question": "تش ځای ډک کړئ: How ___ water do you drink?",
+          "answer": "much"
+        },
+        {
+          "question": "تش ځای ډک کړئ: I don't have ___ money right now.",
+          "answer": "any"
+        },
+        {
+          "question": "تش ځای ډک کړئ: She bought ___ oranges.",
+          "answer": "some"
+        }
+      ],
+      "homework": "د بازار لیست لپاره ۴ جملې د some, any, much او many سره ولیکئ."
+    },
+    {
+      "day": 18,
+      "week": 3,
+      "topic": "په رستورانت او هټۍ کې خبرې (Ordering & Shopping)",
+      "goal": "د خواړو فرمایش ورکول او د بیې پوښتنه په مؤدبانه ډول.",
+      "vocab": [
+        {
+          "word": "menu",
+          "pronunciation": "مېنیو",
+          "pashto": "مېنو",
+          "example": "Can I see the menu?"
+        },
+        {
+          "word": "bill",
+          "pronunciation": "بېل",
+          "pashto": "حساب / بل",
+          "example": "The bill, please."
+        },
+        {
+          "word": "size",
+          "pronunciation": "سایز",
+          "pashto": "اندازه",
+          "example": "What size is this?"
+        },
+        {
+          "word": "price",
+          "pronunciation": "پرایس",
+          "pashto": "بیه",
+          "example": "What is the price?"
+        },
+        {
+          "word": "cash",
+          "pronunciation": "کېش",
+          "pashto": "نغد",
+          "example": "Can I pay by cash?"
+        },
+        {
+          "word": "delicious",
+          "pronunciation": "ډېلېشس",
+          "pashto": "خوندور",
+          "example": "The food is delicious."
+        }
+      ],
+      "grammar": "مؤدبانه فرمایش: I would like (I'd like) ... / Can I have ... please?",
+      "examples": [
+        "I'd like a cup of green tea, please. — مهرباني وکړئ ماته یوه پیاله شین چای راکړئ.",
+        "How much does this jacket cost? — د دې جاکت بیه څومره ده؟"
+      ],
+      "dialogue": [
+        "A: Can I help you? — مرسته کولای شم؟",
+        "B: Yes, I'd like some rice and kebab, please. — هو، مهرباني وکړئ وریجې او کباب راکړئ."
+      ],
+      "exercises": [
+        {
+          "question": "د حساب غوښتلو جمله: Can I have the ___, please?",
+          "answer": "bill"
+        },
+        {
+          "question": "مؤدبانه غوښتنه: I'd ___ a glass of water.",
+          "answer": "like"
+        },
+        {
+          "question": "د بیې پوښتنه: How ___ is this?",
+          "answer": "much"
+        },
+        {
+          "question": "معنا: delicious",
+          "answer": "خوندور"
+        }
+      ],
+      "homework": "په رستورانت یا هټۍ کې یو ۴ کرښیز مکالمه ولیکئ."
+    },
+    {
+      "day": 19,
+      "week": 3,
+      "topic": "روغتیا او بدن (Health & Visiting a Doctor)",
+      "goal": "د عامو دردونو او ناروغیو بیانول او د ډاکټر خبرې پوهېدل.",
+      "vocab": [
+        {
+          "word": "headache",
+          "pronunciation": "هېډایک",
+          "pashto": "سر درد",
+          "example": "I have a headache."
+        },
+        {
+          "word": "stomachache",
+          "pronunciation": "سټمکایک",
+          "pashto": "ګېډه درد",
+          "example": "He has a stomachache."
+        },
+        {
+          "word": "fever",
+          "pronunciation": "فیور",
+          "pashto": "تبه",
+          "example": "She has a high fever."
+        },
+        {
+          "word": "cough",
+          "pronunciation": "کاف",
+          "pashto": "ټوخۍ",
+          "example": "I have a bad cough."
+        },
+        {
+          "word": "medicine",
+          "pronunciation": "مېډېسن",
+          "pashto": "درمل",
+          "example": "Take this medicine twice a day."
+        },
+        {
+          "word": "appointment",
+          "pronunciation": "اپوینټمنټ",
+          "pashto": "وخت/ملاقات",
+          "example": "I have a doctor's appointment."
+        }
+      ],
+      "grammar": "د درد لپاره I have a + ناروغي: I have a headache / fever / cold / toothache.",
+      "examples": [
+        "My throat hurts and I have a fever. — ستونی مې درد کوي او تبه لرم.",
+        "Take one tablet after meals. — له ډوډۍ وروسته یوه ګولۍ وخورئ."
+      ],
+      "dialogue": [
+        "A: What's the matter? — څه ستونزه ده؟",
+        "B: I feel dizzy and I have a headache. — سر مې ګرځي او درد کوي."
+      ],
+      "exercises": [
+        {
+          "question": "تش ځای ډک کړئ: I ___ a headache.",
+          "answer": "have"
+        },
+        {
+          "question": "معنا: fever",
+          "answer": "تبه"
+        },
+        {
+          "question": "معنا: medicine",
+          "answer": "درمل"
+        },
+        {
+          "question": "د ستړي/ناروغۍ مشوره: You ___ see a doctor.",
+          "answer": "should"
+        }
+      ],
+      "homework": "د ډاکټر او ناروغ ترمنځ یو لنډ مکالمه ولیکئ."
+    },
+    {
+      "day": 20,
+      "week": 3,
+      "topic": "د درېیمې اونۍ بیاکتنه (Week 3 Review)",
+      "goal": "د Present Continuous، Should/Must او Some/Any/Much/Many پیاوړتیا.",
+      "vocab": [
+        {
+          "word": "rest",
+          "pronunciation": "رېسټ",
+          "pashto": "استراحت",
+          "example": "Get some rest."
+        },
+        {
+          "word": "quiet",
+          "pronunciation": "کوایټ",
+          "pashto": "ارام/خاموش",
+          "example": "Be quiet in class."
+        },
+        {
+          "word": "crowded",
+          "pronunciation": "کراوډېډ",
+          "pashto": "ګڼه‌ګوڼه",
+          "example": "The bazaar is crowded."
+        },
+        {
+          "word": "empty",
+          "pronunciation": "اېمپټي",
+          "pashto": "تش",
+          "example": "The box is empty."
+        },
+        {
+          "word": "bottle",
+          "pronunciation": "باټل",
+          "pashto": "بوتل",
+          "example": "A bottle of water."
+        },
+        {
+          "word": "cup",
+          "pronunciation": "کپ",
+          "pashto": "پیاله",
+          "example": "A cup of tea."
+        }
+      ],
+      "grammar": "Present Simple (عادت): I drink tea every day. Present Continuous (اوس): I am drinking tea now.",
+      "examples": [
+        "Usually I walk, but today I am taking a bus. — معمولاً پلي ځم، خو نن په بس کې ځم."
+      ],
+      "dialogue": [
+        "A: How many bottles of water do we need? — څو بوتله اوبه پکار دي؟",
+        "B: Let's buy five bottles. — راځئ پنځه بوتله واخلو."
+      ],
+      "exercises": [
+        {
+          "question": "تش ځای ډک کړئ: He ___ (study) English right now.",
+          "answer": "is studying"
+        },
+        {
+          "question": "تش ځای ډک کړئ: How ___ money do you have?",
+          "answer": "much"
+        },
+        {
+          "question": "تش ځای ډک کړئ: We don't have ___ chairs.",
+          "answer": "any"
+        },
+        {
+          "question": "تش ځای ډک کړئ: You ___ sleep 8 hours. (مشوره)",
+          "answer": "should"
+        }
+      ],
+      "homework": "خپلې نوټس بیا وګورئ او د سبا ازموینې ته تیار شئ."
+    },
+    {
+      "day": 21,
+      "week": 3,
+      "quiz": true,
+      "topic": "د درېیمې اونۍ ازموینه (Week 3 Quiz)",
+      "goal": "د Present Continuous، مشورې، مقدارونو او ورځنیو خبرو ارزونه (۱۰ پوښتنې، ۲۰ نمرې).",
+      "vocab": [],
+      "grammar": "هره سمه پوښتنه ۲ نمرې لري (ټولې ۲۰ نمرې).",
+      "examples": [],
+      "dialogue": [],
+      "exercises": [
+        {
+          "question": "د write د -ing شکل ولیکئ.",
+          "answer": "writing"
+        },
+        {
+          "question": "تش ځای ډک کړئ: She ___ (listen) right now.",
+          "answer": "is listening"
+        },
+        {
+          "question": "د مشورې لپاره: You ___ rest.",
+          "answer": "should"
+        },
+        {
+          "question": "د should not لنډ شکل.",
+          "answer": "shouldn't"
+        },
+        {
+          "question": "تش ځای ډک کړئ: How ___ books are there?",
+          "answer": "many"
+        },
+        {
+          "question": "تش ځای ډک کړئ: How ___ sugar do you want?",
+          "answer": "much"
+        },
+        {
+          "question": "تش ځای ډک کړئ: Do you have ___ tea?",
+          "answer": "any"
+        },
+        {
+          "question": "تش ځای ډک کړئ: I have ___ apples.",
+          "answer": "some"
+        },
+        {
+          "question": "د حساب غوښتنه: The ___, please.",
+          "answer": "bill"
+        },
+        {
+          "question": "معنا: fever",
+          "answer": "تبه"
+        }
+      ],
+      "homework": "د درېیمې اونۍ کمزورې نقطې بیا تمرین کړئ."
+    },
+    {
+      "day": 22,
+      "week": 4,
+      "topic": "نږدې تېره زمانه – تجربې (Present Perfect: have/has + V3)",
+      "goal": "د ژوند د تجربو بیان د have/has + درېیم شکل (V3) سره.",
+      "vocab": [
+        {
+          "word": "ever",
+          "pronunciation": "اېور",
+          "pashto": "کله هم",
+          "example": "Have you ever visited Mazar?"
+        },
+        {
+          "word": "never",
+          "pronunciation": "نېور",
+          "pashto": "هېڅکله نه",
+          "example": "I have never flown."
+        },
+        {
+          "word": "been",
+          "pronunciation": "بین",
+          "pashto": "تللی/پاتې شوی",
+          "example": "She has been to Herat."
+        },
+        {
+          "word": "done",
+          "pronunciation": "ډن",
+          "pashto": "کړی دی",
+          "example": "I have done my work."
+        },
+        {
+          "word": "eaten",
+          "pronunciation": "ایټن",
+          "pashto": "خوړلی دی",
+          "example": "Have you eaten yet?"
+        },
+        {
+          "word": "seen",
+          "pronunciation": "سین",
+          "pashto": "لیدلی دی",
+          "example": "We have seen that film."
+        }
+      ],
+      "grammar": "جوړښت: have/has + Past Participle (V3). لکه: I have seen. She has visited. Have you ever been to...?",
+      "examples": [
+        "I have never seen the sea. — ما هېڅکله سمندر نه دی لیدلی.",
+        "Has he finished the test? — آیا هغه ازموینه ختمه کړې؟"
+      ],
+      "dialogue": [
+        "A: Have you ever eaten seafood? — آیا کله دې د سمندر خواړه خوړلي؟",
+        "B: No, I have never tried it. — نه، هېڅکله مې نه دي آزمویلي."
+      ],
+      "exercises": [
+        {
+          "question": "د see درېیم شکل (V3) ولیکئ.",
+          "answer": "seen"
+        },
+        {
+          "question": "د do درېیم شکل (V3) ولیکئ.",
+          "answer": "done"
+        },
+        {
+          "question": "تش ځای ډک کړئ: She ___ visited Kandahar.",
+          "answer": "has"
+        },
+        {
+          "question": "تش ځای ډک کړئ: Have you ___ been to Kabul?",
+          "answer": "ever"
+        }
+      ],
+      "homework": "د خپل ژوند ۳ تجربې او ۲ داسې شیان ولیکئ چې هېڅکله مو نه دي کړي."
+    },
+    {
+      "day": 23,
+      "week": 4,
+      "topic": "لاره ښودنه او ځایونه (Asking & Giving Directions)",
+      "goal": "د پتې پوښتنه او د لارې ساده لارښوونې ورکول.",
+      "vocab": [
+        {
+          "word": "turn left",
+          "pronunciation": "ټرن لېفټ",
+          "pashto": "چپ لور ته وګرځه",
+          "example": "Turn left at the corner."
+        },
+        {
+          "word": "turn right",
+          "pronunciation": "ټرن رایټ",
+          "pashto": "ښي لور ته وګرځه",
+          "example": "Turn right after the bank."
+        },
+        {
+          "word": "go straight",
+          "pronunciation": "ګو سټرېټ",
+          "pashto": "مستقیم لاړ شه",
+          "example": "Go straight for two blocks."
+        },
+        {
+          "word": "opposite",
+          "pronunciation": "اپوزېټ",
+          "pashto": "مقابل ته",
+          "example": "The mosque is opposite the school."
+        },
+        {
+          "word": "between",
+          "pronunciation": "بېټوین",
+          "pashto": "ترمنځ",
+          "example": "It is between the bank and café."
+        },
+        {
+          "word": "corner",
+          "pronunciation": "کارنر",
+          "pashto": "کونج / څنډه",
+          "example": "Meet me at the corner."
+        }
+      ],
+      "grammar": "لار پوښتنه: Excuse me, how can I get to the...? / Where is the nearest...?",
+      "examples": [
+        "Go straight and turn right at the traffic light. — مستقیم لاړ شه او په څراغ کې ښي خوا ته وګرځه.",
+        "The pharmacy is next to the clinic. — درملتون د کلینیک تر څنګ دی."
+      ],
+      "dialogue": [
+        "A: Excuse me, where is the bus station? — بښنه غواړم، د بس تمځای چېرته دی؟",
+        "B: Go straight and turn left. It's opposite the park. — مستقیم لاړ شه او چپ خوا ته وګرځه. د پارک مخامخ دی."
+      ],
+      "exercises": [
+        {
+          "question": "په انګلیسي: مستقیم لاړ شه",
+          "answer": "go straight"
+        },
+        {
+          "question": "په انګلیسي: چپ لور ته وګرځه",
+          "answer": "turn left"
+        },
+        {
+          "question": "تش ځای ډک کړئ: The shop is ___ the bank and the school.",
+          "answer": "between"
+        },
+        {
+          "question": "معنا: opposite",
+          "answer": "مقابل ته"
+        }
+      ],
+      "homework": "له خپل کوره تر بازاره یا ښوونځي لاره په ۴ جملو کې ولیکئ."
+    },
+    {
+      "day": 24,
+      "week": 4,
+      "topic": "د کارځای او دندې خبرې (Jobs & Workplace English)",
+      "goal": "د خپلې دندې، مهارتونو او ورځنیو مسوولیتونو بیان.",
+      "vocab": [
+        {
+          "word": "skill",
+          "pronunciation": "سکېل",
+          "pashto": "مهارت",
+          "example": "Typing is a useful skill."
+        },
+        {
+          "word": "experience",
+          "pronunciation": "اېکسپيرينس",
+          "pashto": "تجربه",
+          "example": "I have two years of experience."
+        },
+        {
+          "word": "salary",
+          "pronunciation": "سېلري",
+          "pashto": "معاش",
+          "example": "They discussed the salary."
+        },
+        {
+          "word": "colleague",
+          "pronunciation": "کالېګ",
+          "pashto": "همکار",
+          "example": "My colleague is very helpful."
+        },
+        {
+          "word": "meeting",
+          "pronunciation": "ميټنګ",
+          "pashto": "غونډه",
+          "example": "We have a meeting at 10."
+        },
+        {
+          "word": "manager",
+          "pronunciation": "مېنېجر",
+          "pashto": "مدیر",
+          "example": "Ask the manager."
+        }
+      ],
+      "grammar": "I work as a/an + دنده. I am responsible for + فعل-ing. I have [X] years of experience.",
+      "examples": [
+        "I work as a teacher in a school. — زه په یوه ښوونځي کې د ښوونکي په توګه کار کوم.",
+        "We have a team meeting every Monday. — موږ هره دوشنبه د ټیم غونډه لرو."
+      ],
+      "dialogue": [
+        "A: What do you do? — څه دنده لرئ؟",
+        "B: I'm a shopkeeper. I manage a small store. — زه دوکاندار یم. یو وړوکی دوکان چلوم."
+      ],
+      "exercises": [
+        {
+          "question": "معنا: colleague",
+          "answer": "همکار"
+        },
+        {
+          "question": "معنا: experience",
+          "answer": "تجربه"
+        },
+        {
+          "question": "تش ځای ډک کړئ: I work ___ a teacher.",
+          "answer": "as"
+        },
+        {
+          "question": "معنا: meeting",
+          "answer": "غونډه"
+        }
+      ],
+      "homework": "د خپلې دندې یا د خوښې دندې په اړه ۴ جملې ولیکئ."
+    },
+    {
+      "day": 25,
+      "week": 4,
+      "topic": "د جملو تړونکي (Because, So, But, Although)",
+      "goal": "د لنډو جملو پر ځای اوږدې او روښانه جملې جوړول.",
+      "vocab": [
+        {
+          "word": "because",
+          "pronunciation": "بېکاز",
+          "pashto": "ځکه چې",
+          "example": "I stayed home because it rained."
+        },
+        {
+          "word": "so",
+          "pronunciation": "سو",
+          "pashto": "نو / له همدې امله",
+          "example": "It rained, so I stayed home."
+        },
+        {
+          "word": "but",
+          "pronunciation": "بټ",
+          "pashto": "خو",
+          "example": "It is cold, but sunny."
+        },
+        {
+          "word": "although",
+          "pronunciation": "الدَو",
+          "pashto": "سره له دې چې",
+          "example": "Although he was tired, he studied."
+        },
+        {
+          "word": "reason",
+          "pronunciation": "ريزن",
+          "pashto": "دلیل",
+          "example": "What is the reason?"
+        },
+        {
+          "word": "result",
+          "pronunciation": "ریزولټ",
+          "pashto": "پایله",
+          "example": "This is the result."
+        }
+      ],
+      "grammar": "because + دلیل. so + پایله. but / although = تضاد.",
+      "examples": [
+        "I study English because I want a better job. — زه انګلیسي لولم ځکه چې ښه دنده غواړم.",
+        "He was late, so he missed the bus. — هغه ناوخته و، نو بس ترې پاتې شو."
+      ],
+      "dialogue": [
+        "A: Why didn't you call? — ولې دې زنګ ونه واهه؟",
+        "B: Because my phone battery died. — ځکه چې د موبایل بیټرۍ مې خلاصه شوه."
+      ],
+      "exercises": [
+        {
+          "question": "تش ځای ډک کړئ: I ate a sandwich ___ I was hungry.",
+          "answer": "because"
+        },
+        {
+          "question": "تش ځای ډک کړئ: I was hungry, ___ I ate a sandwich.",
+          "answer": "so"
+        },
+        {
+          "question": "تش ځای ډک کړئ: It was expensive, ___ I bought it.",
+          "answer": "but"
+        },
+        {
+          "question": "معنا: although",
+          "answer": "سره له دې چې"
+        }
+      ],
+      "homework": "د هر تړونکي (because, so, but, although) سره یوه یوه جمله ولیکئ."
+    },
+    {
+      "day": 26,
+      "week": 4,
+      "topic": "لنډ ایمیل او پیغام لیکنه (Short Emails & Messages)",
+      "goal": "د رسمي او دوستانه لنډ پیغام یا ایمیل پیل او پای زده کړي.",
+      "vocab": [
+        {
+          "word": "Dear",
+          "pronunciation": "ډییر",
+          "pashto": "ګران / محترم",
+          "example": "Dear Mr. Ahmad,"
+        },
+        {
+          "word": "Best regards",
+          "pronunciation": "بېسټ رېګارډز",
+          "pashto": "په درنښت",
+          "example": "Best regards, Karim"
+        },
+        {
+          "word": "Thank you for",
+          "pronunciation": "تینک یو فار",
+          "pashto": "د ... څخه مننه",
+          "example": "Thank you for your reply."
+        },
+        {
+          "word": "reply",
+          "pronunciation": "رېپلای",
+          "pashto": "ځواب",
+          "example": "I look forward to your reply."
+        },
+        {
+          "word": "attachment",
+          "pronunciation": "اټېچمنټ",
+          "pashto": "مل شوی فایل",
+          "example": "Please see the attachment."
+        },
+        {
+          "word": "sincerely",
+          "pronunciation": "سېنسیرلي",
+          "pashto": "په اخلاص",
+          "example": "Yours sincerely,"
+        }
+      ],
+      "grammar": "رسمي پیل: Dear [Name], ... پای: Best regards, / Yours sincerely,. دوستانه پیل: Hi [Name], ... پای: See you soon,",
+      "examples": [
+        "Dear Teacher, I cannot come tomorrow because I am sick. Best regards, Ali.",
+        "Hi Sara, can we meet at 4 PM? Let me know!"
+      ],
+      "dialogue": [
+        "A: Did you send the email? — ایمیل دې ولېږه؟",
+        "B: Yes, I sent it with the attachment. — هو، له مل فایل سره مې ولېږه."
+      ],
+      "exercises": [
+        {
+          "question": "د رسمي ایمیل پیل کلمه",
+          "answer": "Dear"
+        },
+        {
+          "question": "په درنښت (د ایمیل پای)",
+          "answer": "Best regards"
+        },
+        {
+          "question": "معنا: attachment",
+          "answer": "مل شوی فایل"
+        },
+        {
+          "question": "معنا: reply",
+          "answer": "ځواب"
+        }
+      ],
+      "homework": "خپل ښوونکي ته د رخصتۍ یو لنډ انګلیسي پیغام ولیکئ."
+    },
+    {
+      "day": 27,
+      "week": 4,
+      "topic": "د څلورمې اونۍ بیاکتنه (Week 4 Review)",
+      "goal": "د Present Perfect، لارښوونو، کارځای او تړونکو کلمو بیاکتنه.",
+      "vocab": [
+        {
+          "word": "address",
+          "pronunciation": "اډرېس",
+          "pashto": "پته",
+          "example": "What is your address?"
+        },
+        {
+          "word": "building",
+          "pronunciation": "بېلډنګ",
+          "pashto": "ودانۍ",
+          "example": "The tall building."
+        },
+        {
+          "word": "ticket",
+          "pronunciation": "ټېکېټ",
+          "pashto": "ټکټ",
+          "example": "I bought a bus ticket."
+        },
+        {
+          "word": "message",
+          "pronunciation": "مېسج",
+          "pashto": "پیغام",
+          "example": "Send me a message."
+        },
+        {
+          "word": "clear",
+          "pronunciation": "کلییر",
+          "pashto": "روښانه",
+          "example": "The instructions are clear."
+        },
+        {
+          "word": "ready",
+          "pronunciation": "رېډي",
+          "pashto": "تیار",
+          "example": "I am ready for the test."
+        }
+      ],
+      "grammar": "د have/has + V3 سره وخت (yesterday/ago) مه کاروئ؛ که دقیق وخت یادوئ، Past Simple وکاروئ.",
+      "examples": [
+        "I have visited Herat. (عمومي تجربه)",
+        "I visited Herat last year. (دقیق وخت)"
+      ],
+      "dialogue": [
+        "A: Are you ready for tomorrow's quiz? — د سبا ازموینې ته تیار یې؟",
+        "B: Yes, I have reviewed all my notes. — هو، ټولې یادښتونه مې بیا کتلي دي."
+      ],
+      "exercises": [
+        {
+          "question": "د go درېیم شکل (چې تللی او بېرته راغلی وي)",
+          "answer": "been"
+        },
+        {
+          "question": "تش ځای ډک کړئ: She stayed home ___ she had a cold.",
+          "answer": "because"
+        },
+        {
+          "question": "په انګلیسي: ښي لور ته وګرځه",
+          "answer": "turn right"
+        },
+        {
+          "question": "تش ځای ډک کړئ: Have you ___ finished?",
+          "answer": "ever"
+        }
+      ],
+      "homework": "د ۴مې اونۍ ټولې قاعدې بیا وګورئ."
+    },
+    {
+      "day": 28,
+      "week": 4,
+      "quiz": true,
+      "topic": "د څلورمې اونۍ ازموینه (Week 4 Quiz)",
+      "goal": "د Present Perfect، لارښوونو، کارځای او تړونکو ارزونه (۱۰ پوښتنې، ۲۰ نمرې).",
+      "vocab": [],
+      "grammar": "هره سمه پوښتنه ۲ نمرې لري (ټولې ۲۰ نمرې).",
+      "examples": [],
+      "dialogue": [],
+      "exercises": [
+        {
+          "question": "د see درېیم شکل (V3).",
+          "answer": "seen"
+        },
+        {
+          "question": "د do درېیم شکل (V3).",
+          "answer": "done"
+        },
+        {
+          "question": "تش ځای ډک کړئ: Have you ___ been to Herat?",
+          "answer": "ever"
+        },
+        {
+          "question": "تش ځای ډک کړئ: He has ___ flown on a plane. (هېڅکله نه)",
+          "answer": "never"
+        },
+        {
+          "question": "په انګلیسي: مستقیم لاړ شه",
+          "answer": "go straight"
+        },
+        {
+          "question": "په انګلیسي: چپ لور ته وګرځه",
+          "answer": "turn left"
+        },
+        {
+          "question": "معنا: colleague",
+          "answer": "همکار"
+        },
+        {
+          "question": "تش ځای ډک کړئ: I was tired, ___ I went to bed early.",
+          "answer": "so"
+        },
+        {
+          "question": "تش ځای ډک کړئ: She studied hard ___ she wanted to pass.",
+          "answer": "because"
+        },
+        {
+          "question": "د رسمي ایمیل پای: Best ___",
+          "answer": "regards"
+        }
+      ],
+      "homework": "د وروستۍ ازموینې لپاره ټول ۲۸ درسونه مرور کړئ."
+    },
+    {
+      "day": 29,
+      "week": 5,
+      "topic": "د ټول A2 کورس عمومي بیاکتنه (Full Course Review)",
+      "goal": "د ټولو مهمو زمانو (Past Simple, Going to, Will, Present Continuous, Present Perfect) او مقایسو چټکه بیاکتنه.",
+      "vocab": [
+        {
+          "word": "review",
+          "pronunciation": "ریویو",
+          "pashto": "بیاکتنه",
+          "example": "Let's do a quick review."
+        },
+        {
+          "word": "confident",
+          "pronunciation": "کانفیډنټ",
+          "pashto": "په ځان باوري",
+          "example": "I feel confident now."
+        },
+        {
+          "word": "progress",
+          "pronunciation": "پراګرېس",
+          "pashto": "پرمختګ",
+          "example": "You made great progress."
+        },
+        {
+          "word": "grammar",
+          "pronunciation": "ګرامر",
+          "pashto": "ګرامر/قاعدې",
+          "example": "Grammar helps you write clearly."
+        },
+        {
+          "word": "goal",
+          "pronunciation": "ګول",
+          "pashto": "موخه",
+          "example": "My next goal is B1 English."
+        },
+        {
+          "word": "success",
+          "pronunciation": "سکسېس",
+          "pashto": "بریالیتوب",
+          "example": "Good luck and success!"
+        }
+      ],
+      "grammar": "په دې میاشت کې مو ۵ زمانې، پرتلنه (-er/-est)، مشورې (should/must)، مقدارونه (some/any/much/many)، لارښوونې او تړونکي زده کړل.",
+      "examples": [
+        "Yesterday I studied. (Past Simple)",
+        "Right now I am reviewing. (Present Continuous)",
+        "I have learned many new words. (Present Perfect)",
+        "Tomorrow I am going to take the final test. (Going to)"
+      ],
+      "dialogue": [
+        "A: How do you feel about the final test? — د وروستۍ ازموینې په اړه څه احساس لرې؟",
+        "B: I feel ready! I learned a lot this month. — تیار یم! دا میاشت مې ډېر څه زده کړل."
+      ],
+      "exercises": [
+        {
+          "question": "د buy تېر شکل",
+          "answer": "bought"
+        },
+        {
+          "question": "د good تر ټولو غوره درجه",
+          "answer": "the best"
+        },
+        {
+          "question": "د write د -ing شکل",
+          "answer": "writing"
+        },
+        {
+          "question": "د see درېیم شکل (V3)",
+          "answer": "seen"
+        }
+      ],
+      "homework": "ارام خوب وکړئ او سبا د A2 وروستۍ ازموینه ورکړئ!"
+    },
+    {
+      "day": 30,
+      "week": 5,
+      "quiz": false,
+      "final": true,
+      "topic": "وروستۍ ازموینه او د A2 کچې ارزونه (Final Test)",
+      "goal": "زده‌کوونکی د Elementary / A2 کورس ټولې زمانې، لغتونه، پرتلنه او لیکنه په عملي توګه ارزوي.",
+      "vocab": [],
+      "grammar": "دا وروستۍ ازموینه ۱۶ پوښتنې او ټولې ۵۰ نمرې لري. ۱۶مه پوښتنه لیکنیزه ده او د ښوونکي لخوا کتل کېږي.",
+      "examples": [],
+      "dialogue": [],
+      "exercises": [
+        {
+          "question": "د go تېر ساده شکل ولیکئ.",
+          "answer": "went"
+        },
+        {
+          "question": "تش ځای ډک کړئ: She didn't ___ (see) the bus.",
+          "answer": "see"
+        },
+        {
+          "question": "تش ځای ډک کړئ: I visited Herat two years ___.",
+          "answer": "ago"
+        },
+        {
+          "question": "تش ځای ډک کړئ: ___ you help me, please? (مؤدبانه غوښتنه)",
+          "answer": "Could"
+        },
+        {
+          "question": "تش ځای ډک کړئ: We ___ going to study tomorrow.",
+          "answer": "are"
+        },
+        {
+          "question": "د will not لنډیز ولیکئ.",
+          "answer": "won't"
+        },
+        {
+          "question": "د fast مقایسه کوونکی شکل ولیکئ.",
+          "answer": "faster"
+        },
+        {
+          "question": "د good تر ټولو غوره درجه (له the سره).",
+          "answer": "the best"
+        },
+        {
+          "question": "د run د -ing شکل ولیکئ.",
+          "answer": "running"
+        },
+        {
+          "question": "تش ځای ډک کړئ: You ___ drink more water. (مشوره)",
+          "answer": "should"
+        },
+        {
+          "question": "تش ځای ډک کړئ: How ___ water do you drink?",
+          "answer": "much"
+        },
+        {
+          "question": "تش ځای ډک کړئ: How ___ apples do you want?",
+          "answer": "many"
+        },
+        {
+          "question": "د see درېیم شکل (V3) ولیکئ.",
+          "answer": "seen"
+        },
+        {
+          "question": "په انګلیسي: مستقیم لاړ شه",
+          "answer": "go straight"
+        },
+        {
+          "question": "تش ځای ډک کړئ: I stayed home ___ it was raining.",
+          "answer": "because"
+        },
+        {
+          "question": "لیکنیزه پوښتنه (۶ نمرې): د خپل تېرې اونۍ او راتلونکي پلان په اړه ۴–۵ انګلیسي جملې ولیکئ.",
+          "answer": "TEACHER_REVIEW"
+        }
+      ],
+      "mark_plan": [
+        4,
+        2,
+        2,
+        3,
+        3,
+        2,
+        4,
+        2,
+        4,
+        4,
+        4,
+        4,
+        2,
+        2,
+        2,
+        6
+      ],
+      "homework": "مبارک! تاسو د A2/Elementary ۳۰ ورځنی کورس بشپړ کړ."
+    }
+  ]
+}
