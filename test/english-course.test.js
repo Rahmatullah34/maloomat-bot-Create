@@ -213,10 +213,10 @@ test('posts the first lesson once at 20:00 Kabul time and will not duplicate it'
     await service.tick(getSocket, scheduled);
 
     assert.equal(sent.length, 5);
-    assert.match(sent[0].content.text, /ورځ: 1 له ۳۰ څخه/);
-    assert.match(sent[1].content.text, /غږیز تلفظ/);
-    assert.ok(Buffer.isBuffer(sent[2].content.audio));
-    assert.equal(sent[2].content.mimetype, 'audio/mpeg');
+    assert.match(sent[2].content.text, /ورځ: 1 له ۳۰ څخه/);
+    assert.match(sent[3].content.text, /غږیز تلفظ/);
+    assert.ok(Buffer.isBuffer(sent[4].content.audio));
+    assert.equal(sent[4].content.mimetype, 'audio/mpeg');
     const progress = JSON.parse(fs.readFileSync(state.path, 'utf8'));
     assert.equal(progress.startDate, '2026-11-10');
     assert.equal(progress.posts['2026-11-10@20:00'].status, 'sent');
