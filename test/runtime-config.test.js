@@ -38,7 +38,7 @@ test('enables the full question-answering stack and medium model reasoning by de
   assert.equal(config.features.aiSummarization, true);
   assert.equal(config.features.linkModeration, true);
   assert.equal(config.features.welcomeMessage, false);
-  assert.equal(config.ai.reasoningEffort, 'medium');
+  assert.equal(config.ai.reasoningEffort, 'high');
 });
 
 test('loads feature flags, bounded limits, and private allowlists from environment values', () => {
