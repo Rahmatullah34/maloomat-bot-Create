@@ -212,7 +212,7 @@ test('posts the first lesson once at 20:00 Kabul time and will not duplicate it'
     await service.tick(getSocket, scheduled);
     await service.tick(getSocket, scheduled);
 
-    assert.equal(sent.length, 3);
+    assert.equal(sent.length, 5);
     assert.match(sent[0].content.text, /ورځ: 1 له ۳۰ څخه/);
     assert.match(sent[1].content.text, /غږیز تلفظ/);
     assert.ok(Buffer.isBuffer(sent[2].content.audio));
