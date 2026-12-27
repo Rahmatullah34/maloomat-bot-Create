@@ -161,5 +161,5 @@ test('normalizes common Pashto and Dari spelling variants before classifying int
   const plan = buildAnswerPlan('د کونکور امادگی لپاره لومړنۍ کړنې څه دي');
   assert.equal(plan.category, 'education');
   assert.match(plan.instructions, /غږ-تر-متن/);
-  assert.match(plan.instructions, /فقهي حکم مه اټکل/);
+  assert.match(plan.instructions, /حکم او سرچینه مه اټکل/);
 });
