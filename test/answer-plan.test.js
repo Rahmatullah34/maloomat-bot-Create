@@ -145,3 +145,13 @@ test('uses book-specific source queries for the Pashto Tafsir Yaseer authorship 
   assert.ok(hints.some(query => /تفسیر یسیر.*مراد علي/i.test(query)));
   assert.ok(hints.every(query => !/Quran verses translation tafsir/i.test(query)));
 });
+
+
+test('classifies Kankor preparation as education and supplies a practical study structure', () => {
+  const question = 'د کانکور آماده ګی لپاره لومړنۍکړنی څه دی؟';
+  const plan = buildAnswerPlan(question);
+  assert.equal(plan.category, 'education');
+  assert.match(plan.instructions, /رسمي نصاب/);
+  assert.match(plan.instructions, /ورځنی پلان/);
+  assert.match(plan.instructions, /نمونوي پوښتنو/);
+});
