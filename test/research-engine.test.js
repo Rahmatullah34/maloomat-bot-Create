@@ -2,7 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { canonicalResultUrl, canUseUnverifiedGeneralKnowledgeFallback, getAfghanistanDateContext, isCompleteAIAnswer, formatVerifiedSourceLinks, formatInternetResults, rankMixedEvidenceSources } = require('../lib/research-engine');
+const { canonicalResultUrl, canUseUnverifiedGeneralKnowledgeFallback, getAfghanistanDateContext, isCompleteAIAnswer, formatVerifiedSourceLinks, formatInternetResults, rankMixedEvidenceSources, buildOpenRouterBudgetFallbackPayload, isOpenRouterBudgetExceeded } = require('../lib/research-engine');
 
 test('rejects empty, cut-off, or unbalanced-Markdown AI answers', () => {
   assert.equal(isCompleteAIAnswer(''), false);
@@ -112,4 +112,44 @@ test('ranks mixed Quran and science evidence in separate lanes without dropping 
   assert.equal(ranked.scientificEvidenceResults.length, 1);
   assert.equal(ranked.results.filter(item => item.evidenceType === 'دیني او تفسیري سرچینه').length, 2);
   assert.equal(ranked.results.filter(item => item.evidenceType === 'علمي او تجربوي سرچینه').length, 1);
+});
+
+
+test('recognizes OpenRouter 402 maximum-cost errors without retrying the paid request', () => {
+  assert.equal(isOpenRouterBudgetExceeded({
+    status: 402,
+    metadata: { reason: 'weight_exceeds_budget', limit_source: 'openrouter_credits' },
+  }), true);
+  assert.equal(isOpenRouterBudgetExceeded({
+    status: 402,
+    metadata: { reason: 'insufficient_credits' },
+  }), false);
+  assert.equal(isOpenRouterBudgetExceeded({
+    status: 429,
+    metadata: { reason: 'weight_exceeds_budget' },
+  }), false);
+});
+
+test('builds a compact free-model fallback prompt with bounded sources and output tokens', () => {
+  const sources = Array.from({ length: 6 }, (_, index) => ({
+    title: 'Source ' + (index + 1),
+    url: 'https://example.org/' + (index + 1),
+    provider: 'Example',
+    snippet: 'x'.repeat(1000),
+  }));
+  const payload = buildOpenRouterBudgetFallbackPayload(
+    'د ازموینې پوښتنه څه ده؟',
+    sources,
+    'د افغانستان د نېټې لارښوونه.',
+    'د سرچینو د ارزونې لارښوونه.',
+  );
+
+  assert.equal(payload.model, 'openrouter/free');
+  assert.equal(payload.max_tokens, 900);
+  assert.equal('reasoning' in payload, false);
+  assert.equal(payload.messages[1].role, 'user');
+  const serializedSources = payload.messages[1].content.slice(payload.messages[1].content.lastIndexOf('\n') + 1);
+  const compactSources = JSON.parse(serializedSources);
+  assert.equal(compactSources.length, 4);
+  assert.ok(compactSources.every(source => source.excerpt.length <= 500));
 });
