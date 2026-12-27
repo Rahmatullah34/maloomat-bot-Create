@@ -41,6 +41,7 @@ const {
   isTimeSensitiveQuestion,
   getAfghanistanDateContext,
   summarizeSourcesInPashto,
+  getLastOpenRouterFailure,
   formatVerifiedSourceLinks,
   formatInternetResults,
 } = require('./lib/research-engine');
@@ -177,6 +178,7 @@ const answerWithKnowledge = createAnswerEngine({
   filterTafsirYaseerAuthorSources,
   filterTrustedReligiousSources,
   summarizeSourcesInPashto,
+  getLastOpenRouterFailure,
   formatVerifiedSourceLinks,
   formatInternetResults,
   readOpenRouterApiKey,
