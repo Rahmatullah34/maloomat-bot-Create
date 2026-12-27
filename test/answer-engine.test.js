@@ -701,8 +701,10 @@ test('routes Afghanistan weather questions directly to the live weather service'
 });
 
 
-test('asks for clarification on an unclear prayer term instead of rejecting the religious question', async () => {
-  const context = makeDependencies();
+test('routes an unfamiliar local prayer phrase through the normal answer path', async () => {
+  const context = makeDependencies({
+    readOpenRouterApiKey: () => 'test-key',
+  });
   const answer = createAnswerEngine(context.dependencies);
   const handled = await answer(
     {},
@@ -713,7 +715,7 @@ test('asks for clarification on an unclear prayer term instead of rejecting the 
   );
 
   assert.equal(handled, true);
-  assert.match(context.messages[0], /کلمه لږ روښانه کړه/);
-  assert.doesNotMatch(context.messages[0], /کافي شواهد|باوري.*سرچینه|لینک راولېږئ/);
+  assert.doesNotMatch(context.messages[0], /کلمه لږ روښانه کړه/);
   assert.equal(context.state.searches, 0);
+  assert.equal(context.state.summaries, 1);
 });

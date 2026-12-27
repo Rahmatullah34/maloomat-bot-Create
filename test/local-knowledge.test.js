@@ -61,3 +61,10 @@ test('answers Kankor preparation questions with practical first steps without AI
   assert.match(answer || '', /تشخیصي پوښتنه/);
   assert.match(answer || '', /ورځنی مهال‌وېش|د ورځې منظم مهال‌وېش/);
 });
+
+
+test('answers Kankor spelling variants without paid AI or a trailing question mark', () => {
+  const answer = answerCommonPashtoQuestion('د کونکور اماده ګۍ لپاره د مطالعې پیل څنګه وکړم');
+  assert.match(answer || '', /رسمي لارښود/);
+  assert.match(answer || '', /تشخیصي پوښتنه/);
+});

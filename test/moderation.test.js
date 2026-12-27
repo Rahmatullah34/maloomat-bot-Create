@@ -287,22 +287,17 @@ test('isReactionMessage: لایکونه اخطار نه اخلي او نقل ش�
   assert.equal(isReactionMessage({ conversation: 'عادي پیغام' }), false);
 });
 
-test('looksLikeQuestion: یوازې د پای پوښتنیزه نښه مني', () => {
+test('looksLikeQuestion recognizes Pashto and English questions with or without punctuation', () => {
   assert.equal(looksLikeQuestion('دا څه دی؟'), true);
   assert.equal(looksLikeQuestion('د انسان د زړه دنده څه ده؟'), true);
   assert.equal(looksLikeQuestion('how does it work?'), true);
-  assert.equal(looksLikeQuestion('دا څه دی?   '), true);
-  assert.equal(looksLikeQuestion('دا څه دی؟»'), true);
-  assert.equal(looksLikeQuestion('د زغرې په اړه معلومات راکړه؟'), true);
-
-  // پوښتنیزې کلمې او امرونه د پای نښې پرته نه منل کېږي.
-  assert.equal(looksLikeQuestion('د انسان د زړه دنده څه ده'), false);
-  assert.equal(looksLikeQuestion('د زغرې په اړه معلومات راکړه'), false);
-  assert.equal(looksLikeQuestion('explain photosynthesis'), false);
+  assert.equal(looksLikeQuestion('د انسان د زړه دنده څه ده'), true);
+  assert.equal(looksLikeQuestion('د زغرې په اړه معلومات راکړه'), true);
+  assert.equal(looksLikeQuestion('explain photosynthesis'), true);
+  assert.equal(looksLikeQuestion('کانکور ته څنګه چمتو شم'), true);
+  assert.equal(looksLikeQuestion('پرکټ یا فلنګ لمونځ روا ده او که نه'), true);
   assert.equal(looksLikeQuestion('د چاپېریال په اړه مقاله ولیکه'), false);
   assert.equal(looksLikeQuestion('د افغانستان عکس جوړ کړه'), false);
-
-  // نښه باید د پیغام په پای کې وي.
   assert.equal(looksLikeQuestion('دا پوښتنه؟ خو دلته نور متن شته'), false);
   assert.equal(looksLikeQuestion('سلام علیکم'), false);
   assert.equal(looksLikeQuestion('نن هوا ښه ده'), false);

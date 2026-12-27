@@ -155,3 +155,11 @@ test('classifies Kankor preparation as education and supplies a practical study 
   assert.match(plan.instructions, /ورځنی پلان/);
   assert.match(plan.instructions, /نمونوي پوښتنو/);
 });
+
+
+test('normalizes common Pashto and Dari spelling variants before classifying intent', () => {
+  const plan = buildAnswerPlan('د کونکور امادگی لپاره لومړنۍ کړنې څه دي');
+  assert.equal(plan.category, 'education');
+  assert.match(plan.instructions, /غږ-تر-متن/);
+  assert.match(plan.instructions, /فقهي حکم مه اټکل/);
+});
