@@ -53,3 +53,11 @@ test('identity answers use only names observed in the current group', () => {
   const answer = answerIdentityQuestion(groupJid, 'member-b@s.whatsapp.net', 'بل غړی', 'ازموینې غړی څوک دی؟');
   assert.match(answer || '', /ازموینې غړی/);
 });
+
+
+test('answers Kankor preparation questions with practical first steps without AI or web search', () => {
+  const answer = answerCommonPashtoQuestion('د کانکور آماده ګی لپاره لومړنۍکړنی څه دی؟');
+  assert.match(answer || '', /رسمي لارښود/);
+  assert.match(answer || '', /تشخیصي پوښتنه/);
+  assert.match(answer || '', /ورځنی مهال‌وېش|د ورځې منظم مهال‌وېش/);
+});

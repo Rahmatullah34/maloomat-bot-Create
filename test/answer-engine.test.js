@@ -699,3 +699,21 @@ test('routes Afghanistan weather questions directly to the live weather service'
   assert.equal(context.state.searches, 0);
   assert.match(context.messages[0], /د هوا ازموینې ځواب: د کابل د هوا ککړتیا/);
 });
+
+
+test('asks for clarification on an unclear prayer term instead of rejecting the religious question', async () => {
+  const context = makeDependencies();
+  const answer = createAnswerEngine(context.dependencies);
+  const handled = await answer(
+    {},
+    'group@g.us',
+    'sender@s.whatsapp.net',
+    'فرکټ یا فلنګ لمونځ روا ده او که نه؟',
+    'member',
+  );
+
+  assert.equal(handled, true);
+  assert.match(context.messages[0], /کلمه لږ روښانه کړه/);
+  assert.doesNotMatch(context.messages[0], /کافي شواهد|باوري.*سرچینه|لینک راولېږئ/);
+  assert.equal(context.state.searches, 0);
+});
