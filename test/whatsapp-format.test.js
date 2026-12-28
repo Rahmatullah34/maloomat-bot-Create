@@ -31,3 +31,10 @@ test('returns non-string values unchanged', () => {
   assert.equal(formatWhatsAppText(null), null);
   assert.equal(formatWhatsAppText(42), 42);
 });
+
+test('converts literal escaped newlines into real WhatsApp line breaks', () => {
+  const input = 'ځواب لومړی کرښه.\\n\\nسرچینه: ایرانیکا';
+  const expected = 'ځواب لومړی کرښه.\n\nسرچینه: ایرانیکا';
+  assert.equal(formatWhatsAppText(input), expected);
+  assert.doesNotMatch(formatWhatsAppText(input), /\\n/);
+});
