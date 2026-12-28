@@ -131,7 +131,7 @@ test('answers current Afghanistan date questions deterministically from the Kabu
   assert.match(context.messages[0], /19:37/);
 });
 
-test('politely declines restricted Taliban-related political questions before local answers, web search, or AI', async () => {
+test('blocks all political group questions, including political news, before local answers, web search, or AI', async () => {
   const context = makeDependencies({
     readOpenRouterApiKey: () => 'test-key',
     answerFromOfflineKnowledge: () => 'دا باید د محلي پوهې له لارې ځواب نه شي.',
@@ -149,7 +149,7 @@ test('politely declines restricted Taliban-related political questions before lo
     {},
     'group@g.us',
     'sender@s.whatsapp.net',
-    'د اسلامي امارت سیاسي پالیسي څه ده؟',
+    'د افغانستان د ټاکنو په اړه تازه خبرونه څه دي؟',
     'member',
   );
 
@@ -160,6 +160,25 @@ test('politely declines restricted Taliban-related political questions before lo
   assert.match(context.messages[0], /بښنه غواړم/);
   assert.match(context.messages[0], /معلومات فعلاً زموږ په خدمت کې نشته/);
   assert.doesNotMatch(context.messages[0], /AI ځواب|سرچینې|طالبان/);
+});
+
+test('group politics ban does not apply to the owner private chat', async () => {
+  const context = makeDependencies({
+    answerFromOfflineKnowledge: () => 'دا د شخصي چټ ازمېښتي ځواب دی.',
+  });
+  const answer = createAnswerEngine(context.dependencies);
+  const handled = await answer(
+    {},
+    'owner@s.whatsapp.net',
+    'owner@s.whatsapp.net',
+    'د افغانستان سیاست څه ډول دی؟',
+    'owner',
+  );
+
+  assert.equal(handled, true);
+  assert.equal(context.messages.length, 1);
+  assert.match(context.messages[0], /شخصي چټ/);
+  assert.doesNotMatch(context.messages[0], /سیاسي موضوعات.*منع دي/);
 });
 
 test('does not block an unrelated Islamic question in the answer engine', async () => {
