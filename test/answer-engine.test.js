@@ -158,13 +158,14 @@ test('blocks all political group questions, including political news, before loc
   assert.equal(context.state.summaries, 0);
   assert.equal(context.messages.length, 1);
   assert.match(context.messages[0], /بښنه غواړم/);
-  assert.match(context.messages[0], /معلومات فعلاً زموږ په خدمت کې نشته/);
+  assert.match(context.messages[0], /سیاسي موضوعات/);
+  assert.match(context.messages[0], /منع دي/);
   assert.doesNotMatch(context.messages[0], /AI ځواب|سرچینې|طالبان/);
 });
 
 test('group politics ban does not apply to the owner private chat', async () => {
   const context = makeDependencies({
-    answerFromOfflineKnowledge: () => 'دا د شخصي چټ ازمېښتي ځواب دی.',
+    answerCommonPashtoQuestion: () => 'دا د شخصي چټ ازمېښتي ځواب دی.',
   });
   const answer = createAnswerEngine(context.dependencies);
   const handled = await answer(
