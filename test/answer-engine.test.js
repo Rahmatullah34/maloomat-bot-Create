@@ -220,6 +220,40 @@ test('answers a stable local-knowledge question without calling external provide
   assert.match(context.messages[0], /محلي زېرمې/);
 });
 
+test('answers Ahmad Shah reign-length questions concisely when AI summarization fails', async () => {
+  const context = makeDependencies({
+    buildAnswerPlan: () => ({ category: 'history', detailed: true }),
+    requiresFactualSourceEvidence: () => true,
+    searchInternet: async () => [
+      {
+        title: 'Afghanistan x. Political History — Encyclopaedia Iranica',
+        snippet: 'Ahmad Shah was elected in 1747.',
+      },
+      {
+        title: 'Ahmad Shah (1724–1773) — 1911 Encyclopaedia Britannica',
+        snippet: 'Historical biography.',
+      },
+    ],
+    summarizeSourcesInPashto: async () => null,
+  });
+  const answer = createAnswerEngine(context.dependencies);
+  const handled = await answer(
+    {},
+    'group@g.us',
+    'sender@s.whatsapp.net',
+    'احمدشاه بابا څو کاله واکمني وکړه؟',
+    'member',
+  );
+
+  assert.equal(handled, true);
+  assert.match(context.messages[0], /نږدې ۲۵ کاله/);
+  assert.match(context.messages[0], /۱۷۴۷م/);
+  assert.match(context.messages[0], /۱۷۷۲م\/۱۷۷۳م/);
+  assert.match(context.messages[0], /سرچینې/);
+  assert.doesNotMatch(context.messages[0], /AI خدمت|مفصل پښتو لنډیز|د موندل شوو سرچینو لنډ معلومات/);
+  assert.doesNotMatch(context.messages[0], /https?:\/\//i);
+});
+
 test('combines a grounded AI summary without exposing source URLs or link lists', async () => {
   const context = makeDependencies({
     buildAnswerPlan: () => ({ category: 'general', detailed: true }),
