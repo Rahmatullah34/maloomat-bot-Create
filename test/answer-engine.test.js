@@ -227,11 +227,11 @@ test('answers Ahmad Shah reign-length questions concisely when AI summarization 
     searchInternet: async () => [
       {
         title: 'Afghanistan x. Political History — Encyclopaedia Iranica',
-        snippet: 'Ahmad Shah was elected in 1747.',
+        snippet: 'Ahmad Shah Dorrani (1747–1772).',
       },
       {
         title: 'Ahmad Shah (1724–1773) — 1911 Encyclopaedia Britannica',
-        snippet: 'Historical biography.',
+        snippet: 'Historical biography with differing dates.',
       },
     ],
     summarizeSourcesInPashto: async () => null,
@@ -241,19 +241,18 @@ test('answers Ahmad Shah reign-length questions concisely when AI summarization 
     {},
     'group@g.us',
     'sender@s.whatsapp.net',
-    'احمدشاه بابا څو کاله واکمني وکړه؟',
+    'احمدشاه بابا څوکاله واکمني وکړه؟',
     'member',
   );
 
   assert.equal(handled, true);
-  assert.match(context.messages[0], /نږدې ۲۵ کاله/);
-  assert.match(context.messages[0], /۱۷۴۷م/);
-  assert.match(context.messages[0], /۱۷۷۲م\/۱۷۷۳م/);
-  assert.match(context.messages[0], /سرچینې/);
-  assert.doesNotMatch(context.messages[0], /AI خدمت|مفصل پښتو لنډیز|د موندل شوو سرچینو لنډ معلومات/);
-  assert.doesNotMatch(context.messages[0], /https?:\/\//i);
+  assert.equal(
+    context.messages[0],
+    'احمدشاه بابا له ۱۷۴۷م تر ۱۷۷۲م پورې نږدې ۲۵ کاله واکمني وکړه.\n\nسرچینه: Encyclopaedia Iranica، «د افغانستان سیاسي تاریخ».',
+  );
+  assert.doesNotMatch(context.messages[0], /\\n/);
+  assert.doesNotMatch(context.messages[0], /1911|1724|1773|https?:\/\//i);
 });
-
 test('combines a grounded AI summary without exposing source URLs or link lists', async () => {
   const context = makeDependencies({
     buildAnswerPlan: () => ({ category: 'general', detailed: true }),
