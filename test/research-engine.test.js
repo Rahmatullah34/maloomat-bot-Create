@@ -2,7 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { canonicalResultUrl, canUseUnverifiedGeneralKnowledgeFallback, getAfghanistanDateContext, isCompleteAIAnswer, formatVerifiedSourceLinks, formatInternetResults, rankMixedEvidenceSources, buildOpenRouterBudgetFallbackPayload, isOpenRouterBudgetExceeded } = require('../lib/research-engine');
+const { canonicalResultUrl, canUseUnverifiedGeneralKnowledgeFallback, getAfghanistanDateContext, isCompleteAIAnswer, formatVerifiedSourceLinks, formatInternetResults, rankMixedEvidenceSources, buildOpenRouterBudgetFallbackPayload, buildOpenRouterSecondaryFreeFallbackPayload, isOpenRouterBudgetExceeded } = require('../lib/research-engine');
 
 test('rejects empty, cut-off, or unbalanced-Markdown AI answers', () => {
   assert.equal(isCompleteAIAnswer(''), false);
@@ -144,12 +144,18 @@ test('builds a compact free-model fallback prompt with bounded sources and outpu
     'د سرچینو د ارزونې لارښوونه.',
   );
 
-  assert.equal(payload.model, 'openrouter/free');
-  assert.equal(payload.max_tokens, 900);
-  assert.equal('reasoning' in payload, false);
+  assert.equal(payload.model, 'nvidia/nemotron-3.5-lightning:free');
+  assert.equal(payload.max_tokens, 1800);
+  assert.deepEqual(payload.reasoning, { enabled: false });
   assert.equal(payload.messages[1].role, 'user');
   const serializedSources = payload.messages[1].content.slice(payload.messages[1].content.lastIndexOf('\n') + 1);
   const compactSources = JSON.parse(serializedSources);
   assert.equal(compactSources.length, 4);
   assert.ok(compactSources.every(source => source.excerpt.length <= 500));
+
+  const secondary = buildOpenRouterSecondaryFreeFallbackPayload(payload);
+  assert.equal(secondary.model, 'google/gemma-4-31b-it:free');
+  assert.equal(secondary.max_tokens, 2200);
+  assert.deepEqual(secondary.reasoning, { enabled: false });
+  assert.equal(secondary.messages, payload.messages);
 });
