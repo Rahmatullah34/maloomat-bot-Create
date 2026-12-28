@@ -163,3 +163,12 @@ test('normalizes common Pashto and Dari spelling variants before classifying int
   assert.match(plan.instructions, /غږ-تر-متن/);
   assert.match(plan.instructions, /حکم او سرچینه مه اټکل/);
 });
+
+test('recognizes Pashto wudu faraid questions as religious and searches Hanafi fiqh sources', () => {
+  const question = 'په اوداسه کې څو فرضونه دي؟';
+  assert.equal(classifyQuestion(question), 'religion');
+  const hints = getResearchQueryHints(question);
+  assert.equal(hints.length, 2);
+  assert.ok(hints.some(query => /Hanafi Fiqh four obligatory acts of wudu/i.test(query)));
+  assert.ok(hints.some(query => /seekersguidance\.org\/answers\/hanafi-fiqh/i.test(query)));
+});

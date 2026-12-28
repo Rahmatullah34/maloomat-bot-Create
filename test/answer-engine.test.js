@@ -803,7 +803,7 @@ test('answers a wudu-faraid count question from a verified Hanafi source when AI
   assert.equal(context.state.summaries, 1);
   assert.match(context.messages[0], /د حنفي فقهې له مخې/);
   assert.match(context.messages[0], /څلور فرضونه/);
-  assert.match(context.messages[0], /د مخ مینځل/);
+  assert.match(context.messages[0], /ټول مخ مینځل/);
   assert.match(context.messages[0], /تر څنګلو پورې/);
   assert.match(context.messages[0], /څلورمې برخې مسح/);
   assert.match(context.messages[0], /تر بجلکو پورې/);
