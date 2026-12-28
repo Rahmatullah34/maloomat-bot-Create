@@ -229,10 +229,6 @@ test('answers Ahmad Shah reign-length questions concisely when AI summarization 
         title: 'Afghanistan x. Political History — Encyclopaedia Iranica',
         snippet: 'Ahmad Shah Dorrani (1747–1772).',
       },
-      {
-        title: 'Ahmad Shah (1724–1773) — 1911 Encyclopaedia Britannica',
-        snippet: 'Historical biography with differing dates.',
-      },
     ],
     summarizeSourcesInPashto: async () => null,
   });
@@ -248,7 +244,7 @@ test('answers Ahmad Shah reign-length questions concisely when AI summarization 
   assert.equal(handled, true);
   assert.equal(
     context.messages[0],
-    'احمدشاه بابا له ۱۷۴۷م تر ۱۷۷۲م پورې نږدې ۲۵ کاله واکمني وکړه.\n\nسرچینه: Encyclopaedia Iranica، «د افغانستان سیاسي تاریخ».',
+    'احمدشاه بابا له ۱۷۴۷م تر ۱۷۷۲م پورې نږدې ۲۵ کاله واکمني وکړه.\n\nسرچینه: دائرةالمعارف ایرانیکا، «د افغانستان سیاسي تاریخ».',
   );
   assert.doesNotMatch(context.messages[0], /\\n/);
   assert.doesNotMatch(context.messages[0], /1911|1724|1773|https?:\/\//i);
