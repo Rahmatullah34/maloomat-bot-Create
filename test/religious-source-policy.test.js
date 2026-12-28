@@ -12,6 +12,8 @@ const {
   isHanafiFiqhReferenceUrl,
   isPrayerRequirementQuestion,
   isPrayerRequirementEvidenceSource,
+  isWuduFaraidQuestion,
+  isWuduFaraidEvidenceSource,
   isPrayerConditionsQuestion,
   isPrayerConditionsBookSource,
   asksForReligiousEnumeration,
@@ -296,4 +298,27 @@ test('requires authoritative sources for Quran longest-word questions and reject
     'Surah Al-Hijr 15:22 — Quran.com',
     'Longest word in the Quran — IslamWeb',
   ]);
+});
+
+test('requires a Hanafi fiqh source for wudu faraid counts and validates the actual four-fard evidence', () => {
+  const question = 'په اوداسه کې څو فرضونه دي؟';
+  const source = {
+    title: 'Death by Wudu?',
+    url: 'https://seekersguidance.org/answers/hanafi-fiqh/death-by-wudu/',
+    snippet: 'The obligatory acts of wudu are merely four: washing the face, arms up to elbows, a quarter of the head, and feet up to ankles.',
+  };
+  const irrelevant = {
+    title: 'General ritual purity',
+    url: 'https://seekersguidance.org/answers/hanafi-fiqh/example/',
+    snippet: 'A general discussion of ablution that does not state the number or acts of obligatory wudu.',
+  };
+
+  assert.equal(isWuduFaraidQuestion(question), true);
+  assert.equal(isWuduFaraidQuestion('اودس څنګه وکړم؟'), false);
+  assert.equal(requiresAuthoritativeReligiousSource(question), true);
+  assert.equal(isWuduFaraidEvidenceSource(source), true);
+  assert.equal(isWuduFaraidEvidenceSource(irrelevant), false);
+  assert.equal(isTrustedReligiousSource(source, question), true);
+  assert.equal(isTrustedReligiousSource(irrelevant, question), false);
+  assert.equal(hasTrustedReligiousReferenceText(source.url, question), true);
 });

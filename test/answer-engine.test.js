@@ -768,3 +768,45 @@ test('routes an unfamiliar local prayer phrase through the normal answer path', 
   assert.equal(context.state.searches, 0);
   assert.equal(context.state.summaries, 1);
 });
+
+test('answers a wudu-faraid count question from a verified Hanafi source when AI summarization fails', async () => {
+  const { isWuduFaraidEvidenceSource } = require('../lib/religious-source-policy');
+  const source = {
+    title: 'Death by Wudu?',
+    url: 'https://seekersguidance.org/answers/hanafi-fiqh/death-by-wudu/',
+    snippet: 'The obligatory acts of wudu are merely four: washing the entire face, arms up to the elbows, a quarter of the head, and the feet up to the ankles.',
+  };
+  const context = makeDependencies({
+    buildAnswerPlan: () => ({ category: 'religion', detailed: false }),
+    requiresAuthoritativeReligiousSource: () => true,
+    searchInternet: async () => {
+      context.state.searches += 1;
+      return [source];
+    },
+    filterTrustedReligiousSources: results => results.filter(isWuduFaraidEvidenceSource),
+    summarizeSourcesInPashto: async () => {
+      context.state.summaries += 1;
+      return null;
+    },
+  });
+  const answer = createAnswerEngine(context.dependencies);
+  const handled = await answer(
+    {},
+    'group@g.us',
+    'sender@s.whatsapp.net',
+    'په اوداسه کې څو فرضونه دي؟',
+    'member',
+  );
+
+  assert.equal(handled, true);
+  assert.equal(context.state.searches, 1);
+  assert.equal(context.state.summaries, 1);
+  assert.match(context.messages[0], /د حنفي فقهې له مخې/);
+  assert.match(context.messages[0], /څلور فرضونه/);
+  assert.match(context.messages[0], /د مخ مینځل/);
+  assert.match(context.messages[0], /تر څنګلو پورې/);
+  assert.match(context.messages[0], /څلورمې برخې مسح/);
+  assert.match(context.messages[0], /تر بجلکو پورې/);
+  assert.match(context.messages[0], /SeekersGuidance/);
+  assert.doesNotMatch(context.messages[0], /https?:\/\//i);
+});
